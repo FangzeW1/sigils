@@ -92,7 +92,7 @@ function render(){
       b.setAttribute("aria-label",b.getAttribute("aria-label")+", "+change+" resonance if placed here");
     }
   });
-  lines.forEach((l,i)=>{const value=score.links[i];l.setAttribute("class",value===0?"":value===(i<6?3:2)?"same":"related");});
+  lines.forEach((l,i)=>{const value=run.finished?0:score.links[i];l.setAttribute("class",value===0?"":value===(i<6?3:2)?"same":"related");});
   for(const [id,b] of cards){
     const used=!run.finished&&run.board.includes(id);
     b.classList.toggle("used",used);b.classList.toggle("selected",selected===id);b.disabled=used||run.finished;b.setAttribute("aria-pressed",String(selected===id));
