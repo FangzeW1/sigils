@@ -1,8 +1,8 @@
 import { emblems } from "./catalog.js?v=polish-1";
 import { paint } from "./emblem-art.js?v=polish-1";
-import { createCollection } from "./collection-store.js?v=economy-2";
+import { createCollection } from "./collection-store.js?v=economy-3";
 import { installUnlockShortcut } from "./testing-shortcut.js?v=polish-1";
-import { FAMILIES, AFFINITIES, familyOf, allies, POWER, REWARDS, EDGES, scoreRitual } from "./ritual-engine.js?v=8";
+import { FAMILIES, AFFINITIES, familyOf, allies, POWER, REWARDS, EDGES, scoreRitual } from "./ritual-engine.js?v=10";
 
 const $=id=>document.getElementById(id);
 const collection=createCollection(emblems);
@@ -62,7 +62,7 @@ function sync(){
   const fresh=collection.ritual;
   if(!fresh||fresh.id!==run?.id){selected=null;run=fresh;if(run)buildOffer();}
   else run=fresh;
-  if(!run&&collection.ids().size>=8){start();return;}
+  if(!run&&collection.ids().size>=10){start();return;}
   render();
 }
 function render(){
@@ -71,13 +71,13 @@ function render(){
   $("intro").hidden=!!run;$("play").hidden=!run;
   if(!run){
     const count=collection.ids().size;
-    $("intro-text").textContent="Discover 8 emblems to unlock rituals ("+count+"/8).";return;
+    $("intro-text").textContent="Discover 10 emblems to unlock rituals ("+count+"/10).";return;
   }
   const score=scoreRitual(emblems,run);
   if(run.finished||!run.offer.includes(selected))selected=null;
   const filled=run.board.filter(Boolean).length;
   sockets.forEach((b,i)=>{
-    const id=run.board[i],e=catalog.get(id);
+    const id=run.finished?null:run.board[i],e=catalog.get(id);
     if(b.dataset.emblem!==(id||"")){b.replaceChildren(...(e?[art(e)]:[]));b.dataset.emblem=id||"";}
     b.classList.toggle("filled",!!e);b.classList.toggle("available",!run.finished&&!!selected);b.classList.toggle("selected",!!id&&id===selected);
     b.disabled=run.finished;b.setAttribute("aria-label",(i===0?"Focus":"Socket "+i)+(e?", "+name(e)+", "+familyOf(e):", empty"));
@@ -94,7 +94,7 @@ function render(){
   });
   lines.forEach((l,i)=>{const value=score.links[i];l.setAttribute("class",value===0?"":value===(i<6?3:2)?"same":"related");});
   for(const [id,b] of cards){
-    const used=run.board.includes(id);
+    const used=!run.finished&&run.board.includes(id);
     b.classList.toggle("used",used);b.classList.toggle("selected",selected===id);b.disabled=used||run.finished;b.setAttribute("aria-pressed",String(selected===id));
   }
   const {kind,target}=run.goal;
@@ -115,7 +115,7 @@ function render(){
   $("complete").disabled=!score.complete||run.finished;$("complete").hidden=run.finished;
   $("clear").hidden=run.finished;$("clear").disabled=!filled&&!selected;
   $("again").hidden=!run.finished;
-  $("board-count").textContent=filled+" / 7 placed";
+
   $("board-resonance").textContent=score.total+" resonance";
   $("rack-status").textContent=selected?name(catalog.get(selected))+" · "+familyOf(catalog.get(selected)):run.finished?"Ritual complete":"Choose an emblem";
   $("board-status").textContent=run.finished?"Ritual complete · +"+score.essence+" essence earned":selected?name(catalog.get(selected))+" selected":filled===7?"Ready to complete":"Place seven emblems";
