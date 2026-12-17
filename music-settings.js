@@ -20,7 +20,7 @@ function init(){
  }
  const style=document.createElement("style");style.textContent=`
 .sig-settings-button{background:transparent;color:#d9bc80;border:1px solid #8b744b;border-radius:5px;padding:8px 13px;font:inherit;cursor:pointer}
-.sig-settings-dialog{box-sizing:border-box;width:min(520px,calc(100% - 28px));max-height:90dvh;overflow:auto;background:#141a22;color:#e9dfcc;border:1px solid #92794d;border-radius:12px;padding:24px;box-shadow:0 12px 60px #0009;font:inherit}
+.sig-settings-dialog{box-sizing:border-box;width:min(520px,calc(100% - 28px));height:min(610px,90dvh);max-height:90dvh;overflow:hidden;background:#141a22;color:#e9dfcc;border:1px solid #92794d;border-radius:12px;padding:24px;box-shadow:0 12px 60px #0009;font:inherit}
 .sig-settings-dialog .ss-tabs{display:flex;gap:8px;margin:18px 0}
 .sig-settings-dialog .ss-tabs button{flex:1}
 .sig-settings-dialog .ss-tabs button[aria-pressed=true]{background:#453a29;color:#f1d49c}
@@ -28,6 +28,17 @@ function init(){
 .sig-settings-dialog .game-controls{position:static!important;display:flex;flex-direction:column;align-items:stretch;gap:20px;padding:0;margin:0}
 .sig-settings-dialog .mode-switch{margin:0}
 .sig-settings-dialog #reset-progress{color:#e9a59a}
+.sig-settings-dialog[open]{display:flex;flex-direction:column}
+.sig-settings-dialog .ss-head,.sig-settings-dialog .ss-tabs{flex-shrink:0}
+.sig-settings-dialog .ss-content{flex:1;min-height:0;overflow-y:auto;scrollbar-gutter:stable;padding-right:10px;scrollbar-color:#806c48 #202630}
+.sig-settings-dialog .ss-content h3{margin-top:8px}
+.sigils-game .sig-settings-dialog .game-controls,.sig-settings-dialog .game-controls{display:flex!important;position:static!important;flex-direction:column;align-items:stretch;gap:20px}
+.sigils-game .sig-settings-dialog .game-controls .mode-switch,.sig-settings-dialog .mode-switch{position:static!important;inset:auto!important;width:auto!important;margin:0!important;padding:0;border:0}
+.sig-settings-dialog .mode-switch legend{font-size:1rem;color:#e9dfcc;margin-bottom:8px}
+.sig-settings-dialog .mode-options label{flex:1;text-align:center}
+.sig-settings-dialog .mode-options span{font-size:.95rem;padding:10px}
+.sigils-game .sig-settings-dialog #reset-progress,.sig-settings-dialog #reset-progress{position:static!important;inset:auto!important;margin:0!important;width:100%;background:#39272a;border-color:#825054;color:#f0b6ad}
+.sig-settings-dialog .ss-reset-note{font-size:.85rem;color:#b5aa97;margin:0}
 .sig-settings-dialog::backdrop{background:#080b10b8}
 .sig-settings-dialog h2{margin:0;color:#e5c68b;font-size:1.5rem}
 .sig-settings-dialog h3{color:#e5c68b;margin:20px 0 8px}
@@ -48,17 +59,17 @@ function init(){
  const dialog=document.createElement("dialog");dialog.className="sig-settings-dialog";dialog.setAttribute("aria-labelledby","ss-title");
  dialog.innerHTML=`<div class="ss-row ss-head"><h2 id="ss-title">Settings</h2><button type="button" data-close aria-label="Close settings">✕</button></div>
  <div class="ss-tabs" aria-label="Settings categories"><button type="button" data-category="gameplay" aria-pressed="false">Gameplay</button><button type="button" data-category="audio" aria-pressed="true">Audio</button></div>
- <section data-panel="gameplay" hidden><h3>Gameplay</h3><div data-game-controls></div></section>
+ <div class="ss-content"><section data-panel="gameplay" hidden><h3>Gameplay</h3><div data-game-controls></div></section>
  <section data-panel="audio"><h3>Music</h3><div data-track></div><small data-artist></small>
  <div class="ss-row ss-controls"><button type="button" data-prev aria-label="Previous track">◀</button><button type="button" data-play>Play</button><button type="button" data-next aria-label="Next track">▶</button></div>
  <div class="ss-row"><label for="ss-volume">Volume</label><input id="ss-volume" type="range" min="0" max="100" step="1"><output data-volume></output><button type="button" data-mute>Mute</button></div>
  <label for="ss-track">Track</label><select id="ss-track"></select>
  <p><label for="ss-mode">Playback mode</label><select id="ss-mode"><option value="shuffle">Shuffle</option><option value="sequential">Sequential</option><option value="repeat">Repeat track</option></select></p>
- <details><summary>Music credits</summary><p>Magic Forest — Kevin MacLeod (CC BY 4.0)<br>First Light Particles — Yoiyami (CC0)<br>Mysterious Calm — bart (CC BY 3.0)<br>Heavenly Loop — isaiah658 (CC0)<br>Mystical Piano — Indieteur (CC0)</p><a href="https://github.com/FangzeW1/sigils/blob/main/audio/CREDITS.md" target="_blank" rel="noopener">Full credits and licenses</a></details></section>
+ <details><summary>Music credits</summary><p>Magic Forest — Kevin MacLeod (CC BY 4.0)<br>First Light Particles — Yoiyami (CC0)<br>Mysterious Calm — bart (CC BY 3.0)<br>Heavenly Loop — isaiah658 (CC0)<br>Mystical Piano — Indieteur (CC0)</p><a href="https://github.com/FangzeW1/sigils/blob/main/audio/CREDITS.md" target="_blank" rel="noopener">Full credits and licenses</a></details></section></div>
 `;
  document.body.append(dialog);const q=s=>dialog.querySelector(s);
  const controls=document.querySelector("footer.game-controls");
- if(controls){q("[data-game-controls]").append(controls);}
+ if(controls){q("[data-game-controls]").append(controls);const note=document.createElement("p");note.className="ss-reset-note";note.textContent="Reset permanently erases discoveries, essence and unfinished games. You will be asked to confirm.";controls.insertBefore(note,controls.querySelector("#reset-progress"));}
  else{
    q("[data-game-controls]").innerHTML='<fieldset class="mode-switch"><legend>Draw mode</legend><div class="mode-options"><label><input type="radio" name="settings-draw-mode" value="flip"><span>Flip</span></label><label><input type="radio" name="settings-draw-mode" value="instant"><span>Instant</span></label></div></fieldset><p>Reset permanently erases all game progress.</p><button type="button" id="reset-progress">Reset progress</button>';
    let mode="flip";try{mode=localStorage.getItem("sigils-draw-mode")||"flip";}catch{}
@@ -68,7 +79,7 @@ function init(){
      createCollection(emblems).reset();location.reload();
    };
  }
- for(const tab of dialog.querySelectorAll("[data-category]"))tab.onclick=()=>{for(const t of dialog.querySelectorAll("[data-category]"))t.setAttribute("aria-pressed",String(t===tab));for(const p of dialog.querySelectorAll("[data-panel]"))p.hidden=p.dataset.panel!==tab.dataset.category;};
+ for(const tab of dialog.querySelectorAll("[data-category]"))tab.onclick=()=>{for(const t of dialog.querySelectorAll("[data-category]"))t.setAttribute("aria-pressed",String(t===tab));for(const p of dialog.querySelectorAll("[data-panel]"))p.hidden=p.dataset.panel!==tab.dataset.category;q(".ss-content").scrollTop=0;};
  for(const t of music.getState().tracks){const o=document.createElement("option");o.value=t.id;o.textContent=t.title;q("#ss-track").append(o);}
  button.onclick=()=>dialog.showModal();q("[data-close]").onclick=()=>dialog.close();
  dialog.addEventListener("click",e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
