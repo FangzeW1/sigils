@@ -1,6 +1,7 @@
-import { emblems } from "./catalog.js?v=nameless-1";
-import { paint } from "./emblem-art.js?v=nameless-1";
-import { createCollection } from "./collection-store.js?v=nameless-1";
+import { emblems } from "./catalog.js?v=polish-1";
+import { paint } from "./emblem-art.js?v=polish-1";
+import { installUnlockShortcut } from "./testing-shortcut.js?v=polish-1";
+import { createCollection } from "./collection-store.js?v=polish-1";
 
 const collection=createCollection(emblems);
 const grid=document.querySelector("#collection-grid");
@@ -110,3 +111,5 @@ document.addEventListener("click",event=>{if(!event.target.closest?.(".collectio
 window.addEventListener("storage",render);
 window.addEventListener("pageshow",render);
 render();
+
+installUnlockShortcut(collection,emblems,()=>{page=0;render();});
