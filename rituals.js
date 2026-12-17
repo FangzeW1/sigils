@@ -6,6 +6,8 @@ import { FAMILIES, AFFINITIES, familyOf, allies, POWER, REWARDS, EDGES, scoreRit
 
 const $=id=>document.getElementById(id);
 const collection=createCollection(emblems);
+function refreshHeaderCount(){const el=$("collection-count");if(el)el.textContent=collection.ids().size+"/"+emblems.length;}
+refreshHeaderCount();window.addEventListener("storage",refreshHeaderCount);window.addEventListener("pageshow",refreshHeaderCount);document.addEventListener("click",()=>queueMicrotask(refreshHeaderCount));
 const catalog=new Map(emblems.map(e=>[e.id,e]));
 const name=e=>e.name||"Unclassified";
 let run=null,selected=null;
