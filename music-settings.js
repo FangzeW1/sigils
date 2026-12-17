@@ -75,7 +75,7 @@ function init(){
    let mode="flip";try{mode=localStorage.getItem("sigils-draw-mode")||"flip";}catch{}
    q("[data-game-controls]").querySelectorAll("input").forEach(input=>{input.checked=input.value===mode;input.onchange=()=>{try{localStorage.setItem("sigils-draw-mode",input.value);}catch{}};});
    q("#reset-progress").onclick=async()=>{if(!confirm("Permanently erase all discovered emblems, essence, unfinished rituals and draws? This cannot be undone."))return;
-     const [{emblems},{createCollection}]=await Promise.all([import("./catalog.js?v=ritual-1"),import("./collection-store.js?v=ritual-1")]);
+     const [{emblems},{createCollection}]=await Promise.all([import("./catalog.js?v=ritual-1"),import("./collection-store.js?v=economy-2")]);
      createCollection(emblems).reset();location.reload();
    };
  }
