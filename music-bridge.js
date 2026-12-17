@@ -23,7 +23,11 @@
     if(inShell())window.parent.sigilsMusic.unlock();
   }
   document.addEventListener("pointerdown",gesture,{passive:true});
-  document.addEventListener("keydown",gesture);
+  document.addEventListener("keydown",gesture,true);
+  document.addEventListener("click",gesture,true);
+  document.addEventListener("pointerup",gesture,true);
+  document.addEventListener("touchend",gesture,true);
+  document.addEventListener("visibilitychange",()=>{if(inShell())window.parent.sigilsMusic.syncVisibility();});
   // A direct visit to any of the three public URLs enters the shell immediately,
   // retaining the requested chamber via a query parameter. Do not change game data.
   if(window===window.top){
