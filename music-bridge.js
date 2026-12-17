@@ -19,6 +19,11 @@
     const page=pageFrom(a.href);
     if(page)inform(page);
   },true);
+  function gesture(){
+    if(inShell())window.parent.postMessage({type:"sigils:gesture"},location.origin);
+  }
+  document.addEventListener("pointerdown",gesture,{passive:true});
+  document.addEventListener("keydown",gesture);
   // A direct visit to any of the three public URLs enters the shell immediately,
   // retaining the requested chamber via a query parameter. Do not change game data.
   if(window===window.top){
