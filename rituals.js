@@ -120,7 +120,7 @@ function render(){
   $("board-status").textContent=run.finished?"Ritual complete · +"+score.essence+" essence earned":selected?name(catalog.get(selected))+" selected":filled===7?"Ready to complete":"Place seven emblems";
   $("board-help").textContent=run.finished?"Your emblems remain in your collection.":selected?(run.board.includes(selected)?"Choose another socket to move or swap; select the same one to return.":"Choose a socket. Numbers show the predicted score change."):filled===7?"Rearrange for more resonance or complete the ritual.":"Select an emblem below, then choose a socket.";
   const active=$("active-family");
-  active.hidden=!selected;
+  active.hidden=false;
   if(selected){
     const family=familyOf(catalog.get(selected));
     const label=document.createElement("div");label.className="selected-family-label";label.textContent="Selected family";
@@ -129,6 +129,10 @@ function render(){
     for(const ally of allies(family))related.append(familyChip(ally));
     const caption=document.createElement("div");caption.className="selected-family-label";caption.textContent="Resonates with";
     active.replaceChildren(label,selectedChip,caption,related);
+  } else {
+    const label=document.createElement("div");label.className="selected-family-label";label.textContent="Selected family";
+    const hint=document.createElement("div");hint.className="family-empty";hint.textContent="Select an emblem to see its family and affinities.";
+    active.replaceChildren(label,hint);
   }
 }
 function familyChip(family){
