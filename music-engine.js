@@ -1,0 +1,99 @@
+/* Persistent soundtrack controller: lives in the parent shell, not the chambers. */
+export const TRACKS=Object.freeze([
+  {id:"magic-forest",title:"Magic Forest",artist:"Kevin MacLeod"},
+  {id:"first-light-particles",title:"First Light Particles",artist:"Yoiyami"},
+  {id:"mysterious-calm",title:"Mysterious Calm",artist:"bart"},
+  {id:"heavenly-loop",title:"Heavenly Loop",artist:"isaiah658"},
+  {id:"mystical-piano",title:"Mystical Piano",artist:"Indieteur"}
+]);
+const KEY="sigils-music-preferences-v1";
+const CROSSFADE=2;
+const DEFAULTS={volume:0.25,muted:false,mode:"shuffle",paused:false,selected:"magic-forest"};
+const clamp=value=>Math.min(1,Math.max(0,Number(value)||0));
+function shuffle(items){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+export function createMusicEngine(){
+  let stored={};try{stored=JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch{}
+  const state={...DEFAULTS,...stored};
+  state.volume=clamp(state.volume);
+  state.mode=["shuffle","sequential","repeat"].includes(state.mode)?state.mode:"shuffle";
+  state.selected=TRACKS.some(t=>t.id===state.selected)?state.selected:DEFAULTS.selected;
+  state.muted=!!state.muted;state.paused=!!state.paused;
+  let queue=[],history=[],index=-1,active=null,incoming=null,fade=null,started=false,unlocking=false,iteration=0;
+  const listeners=new Set();
+  const emit=()=>{const snapshot=getState();listeners.forEach(fn=>fn(snapshot));};
+  const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify({volume:state.volume,muted:state.muted,mode:state.mode,paused:state.paused,selected:state.selected}));}catch{}};
+  const gain=()=>state.muted?0:state.volume;
+  const src=id=>new URL("audio/"+id+".mp3",import.meta.url).href;
+  function makePlayer(id){
+    const audio=new Audio(src(id));audio.preload="auto";audio.volume=0;
+    audio.addEventListener("timeupdate",()=>{if(audio===active&&!fade&&Number.isFinite(audio.duration)&&audio.duration>0&&audio.duration-audio.currentTime<=CROSSFADE)advance();});
+    audio.addEventListener("ended",()=>{if(audio===active&&!fade)advance();});
+    audio.addEventListener("error",()=>{if(audio===active&&!fade){setTimeout(()=>{if(audio===active)advance();},500);}});
+    return audio;
+  }
+  function stopFade(){
+    if(fade){cancelAnimationFrame(fade.frame);fade=null;}
+    if(incoming){incoming.pause();incoming.src="";incoming=null;}
+    if(active)active.volume=gain();
+  }
+  function nextId(){
+    if(state.mode==="repeat")return state.selected;
+    if(state.mode==="sequential")return TRACKS[(TRACKS.findIndex(t=>t.id===state.selected)+1)%TRACKS.length].id;
+    if(!queue.length)queue=shuffle(TRACKS.map(t=>t.id).filter(id=>id!==state.selected));
+    return queue.shift();
+  }
+  async function switchTo(id,{crossfade=true,record=true}={}){
+    if(!TRACKS.some(t=>t.id===id))return;
+    const token=++iteration;
+    stopFade();
+    const old=active;
+    const audio=makePlayer(id);
+    const transitioning=!!old&&crossfade&&started&&!state.paused;
+    if(!transitioning){if(old)old.pause();active=audio;audio.volume=gain();}
+    else {incoming=audio;}
+    state.selected=id;
+    if(record){history=history.slice(0,index+1);history.push(id);index=history.length-1;}
+    persist();emit();
+    if(!started||state.paused)return;
+    try{await audio.play();}catch{if(token===iteration){state.paused=true;persist();emit();}return;}
+    if(token!==iteration){audio.pause();return;}
+    if(!transitioning){audio.volume=gain();return;}
+    const start=performance.now();
+    const step=now=>{
+      if(!fade||fade.token!==token)return;
+      const p=Math.min(1,(now-start)/(CROSSFADE*1000));
+      audio.volume=clamp(gain()*p);old.volume=clamp(gain()*(1-p));
+      if(p<1)fade.frame=requestAnimationFrame(step);
+      else {old.pause();old.removeAttribute("src");old.load();active=audio;incoming=null;fade=null;audio.volume=gain();emit();}
+    };
+    fade={token,frame:requestAnimationFrame(step)};
+  }
+  function advance(){
+    if(state.mode==="repeat")switchTo(state.selected);
+    else switchTo(nextId());
+  }
+  async function start(){
+    if(started||unlocking||state.paused)return;
+    unlocking=true;
+    try{
+      if(!active){active=makePlayer(state.selected);history=[state.selected];index=0;}
+      active.volume=gain();
+      await active.play();
+      started=true;emit();
+    }catch{/* Browser requires another deliberate gesture. */}
+    finally{unlocking=false;}
+  }
+  function unlock(){start();}
+  function pause(){state.paused=true;stopFade();active?.pause();persist();emit();}
+  function play(){state.paused=false;persist();if(started){active?.play().catch(()=>{});}else start();emit();}
+  function setVolume(value){state.volume=clamp(value);if(active)active.volume=gain();if(incoming)incoming.volume=gain();persist();emit();}
+  function setMuted(value){state.muted=!!value;setVolume(state.volume);}
+  function setMode(mode){if(!["shuffle","sequential","repeat"].includes(mode))return;state.mode=mode;queue=[];persist();emit();}
+  function select(id){queue=[];switchTo(id);}
+  function next(){advance();}
+  function previous(){if(index>0){const id=history[index-1];index--;switchTo(id,{record:false});}}
+  function getState(){return {...state,started,track:TRACKS.find(t=>t.id===state.selected),tracks:TRACKS};}
+  document.addEventListener("pointerdown",unlock,{passive:true});
+  document.addEventListener("keydown",unlock);
+  return {getState,subscribe(fn){listeners.add(fn);fn(getState());return()=>listeners.delete(fn);},play,pause,next,previous,select,setVolume,setMuted,setMode};
+}
