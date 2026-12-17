@@ -1,7 +1,7 @@
 import { emblems } from "./catalog.js?v=ritual-1";
 import { paint } from "./emblem-art.js?v=ritual-1";
 import { installUnlockShortcut } from "./testing-shortcut.js?v=ritual-1";
-import { createCollection, DISCOVERY_COST } from "./collection-store.js?v=ritual-1";
+import { createCollection, DISCOVERY_COST } from "./collection-store.js?v=economy-2";
 import { drawEmblems, validateCatalog } from "./draw.js";
 
 validateCatalog(emblems);
@@ -55,7 +55,7 @@ function refreshCollectionCount() {
     ? "Reveal all four cards to finish your Discovery draw."
     : discovered===emblems.length
       ? "Collection complete! Keep earning essence for future emblems."
-      : "Earn essence through rituals or higher-rarity duplicates. Discovery draws guarantee a new emblem.";
+      : "Earn essence through rituals or duplicate emblems. Discovery draws guarantee a new emblem.";
   collectionWarning.hidden=collection.persistent;
 }
 
