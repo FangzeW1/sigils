@@ -1,4 +1,4 @@
-import { createMusicEngine } from "./music-engine.js";
+import { createMusicEngine } from "./music-engine.js?v=3";
 const music=createMusicEngine();
 window.sigilsMusic=music;
 const frame=document.getElementById("sigils-screen");
@@ -26,7 +26,4 @@ window.addEventListener("popstate",()=>{
   const page=new URL(location.href).searchParams.get("page")||"index.html";
   if(supported.has(page)&&page!==current){current=page;frame.contentWindow.location.assign(page);}
 });
-const startIndicator=document.getElementById("music-start");
-music.subscribe(s=>{startIndicator.hidden=s.started||s.paused;});
-frame.addEventListener("load",()=>{try{if(frame.contentDocument.querySelector(".sig-settings-button"))startIndicator.style.display="none";}catch{}});
-startIndicator.addEventListener("click",()=>music.play());
+music.unlock();
