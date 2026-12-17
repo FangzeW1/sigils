@@ -134,7 +134,31 @@ function render(){
     const hint=document.createElement("div");hint.className="family-empty";hint.textContent="Select an emblem to see its family and affinities.";
     active.replaceChildren(label,hint);
   }
+  scheduleRitualFit();
 }
+// Measure the header and actual hand, then allocate the remaining height to
+// the board and both panels. A minimum protects controls and small text.
+let fitFrame=0;
+function scheduleRitualFit(){
+  cancelAnimationFrame(fitFrame);
+  fitFrame=requestAnimationFrame(()=>{
+    if(!run||!matchMedia("(min-width: 861px)").matches)return;
+    const layout=document.querySelector(".ritual-layout");
+    const rack=document.querySelector(".ritual-rack");
+    const main=document.querySelector(".ritual-main");
+    const gap=parseFloat(getComputedStyle(layout).rowGap)||0;
+    const bottom=parseFloat(getComputedStyle(main).paddingBottom)||0;
+    const available=document.documentElement.clientHeight-(layout.getBoundingClientRect().top+window.scrollY)-rack.getBoundingClientRect().height-gap-bottom-3;
+    const height=Math.max(matchMedia("(max-height: 650px)").matches?275:286,Math.min(460,Math.floor(available)));
+    layout.style.setProperty("--ritual-row",height+"px");
+  });
+}
+window.addEventListener("resize",scheduleRitualFit);
+if("ResizeObserver" in window){
+  const observer=new ResizeObserver(scheduleRitualFit);
+  for(const element of document.querySelectorAll(".topbar,.ritual-heading,.ritual-rack"))observer.observe(element);
+}
+document.fonts?.ready.then(scheduleRitualFit);
 function familyChip(family){
   const chip=document.createElement("span");chip.className="family-chip";chip.style.setProperty("--family",FAMILIES[family].color);chip.textContent=family;return chip;
 }
