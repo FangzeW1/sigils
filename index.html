@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-chamber="draw">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,13 +7,18 @@
   <meta name="theme-color" content="#10151b">
   <title>Sigils</title>
   <link rel="stylesheet" href="sigils.css?v=ritual-1">
-  <script type="module" src="game.js?v=ritual-1"></script>
+  <link rel="stylesheet" href="chamber-nav.css?v=1">
+  <script src="chamber-nav.js?v=1"></script>
+  <script type="module" src="game.js?v=chambers-1"></script>
 </head>
 <body class="sigils-game">
   <header class="topbar">
     <a href="https://fangzew1.github.io/portfolio-research/projects.html" class="back"><span aria-hidden="true">←</span> Portfolio</a>
-    <nav class="topbar-links" aria-label="Game navigation"><a class="collection-link" href="rituals.html"><span aria-hidden="true">✧</span> Rituals</a><a class="collection-link" href="collection.html"><span aria-hidden="true">✦</span> Collection <span id="collection-count" class="collection-count" aria-label="Emblems discovered"></span></a></nav>
+    <nav class="topbar-links" aria-label="Game navigation"><a class="collection-link" href="collection.html"><span aria-hidden="true">✦</span> Collection <span id="collection-count" class="collection-count" aria-label="Emblems discovered"></span></a></nav>
   </header>
+  <a href="rituals.html" class="chamber-arrow chamber-arrow-next" data-chamber-link="rituals" aria-label="Enter Rituals">
+    <span class="chamber-arrow-mark" aria-hidden="true"><i></i><b></b><i></i></span><span class="chamber-arrow-label">Rituals</span>
+  </a>
   <main>
     <section class="chamber" aria-labelledby="title">
       <div class="heading">

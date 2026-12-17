@@ -181,7 +181,7 @@ function renderHand(animate,restore=false) {
   refreshCollectionCount();
   if(mode==="flip"){
     const count=restore?results.filter(Boolean).length:0;
-    announcement.textContent=count?"Resumed Discovery draw: "+count+" of four revealed.":"Four face-down emblems ready to reveal.";
+    announcement.textContent=count?"Resumed draw: "+count+" of four revealed.":"Four face-down emblems ready to reveal.";
   } else {
     announcement.textContent="Drawn: "+hand.map((e,i)=>(e.name || "Unnamed emblem")+" ("+e.rarity+", "+rewardText(results[i])+")").join(", ")+".";
   }
@@ -218,7 +218,38 @@ modeInputs.forEach(input=>input.addEventListener("change",()=>{
   syncReset();
   if(hand.length) renderHand(false); else updateModeUI();
 }));
-if(restorePending()) renderHand(false,true); else {updateModeUI();refreshCollectionCount();}
+// Preserve the visible hand only while moving between the two chambers.
+// Paid unfinished draws remain authoritative in the collection store.
+const chamberHandKey="sigils-chamber-hand";
+function rememberChamberHand(){
+  try{
+    sessionStorage.removeItem(chamberHandKey);
+    if(hand.length!==4||paidHandIncomplete())return;
+    sessionStorage.setItem(chamberHandKey,JSON.stringify({generation:collection.generation,ids:hand.map(e=>e.id),results}));
+  }catch{}
+}
+function takeChamberHand(){
+  try{
+    const raw=sessionStorage.getItem(chamberHandKey);
+    sessionStorage.removeItem(chamberHandKey);
+    const saved=JSON.parse(raw||"null");
+    if(!saved||saved.generation!==collection.generation||!Array.isArray(saved.ids)||saved.ids.length!==4||
+      new Set(saved.ids).size!==4||!saved.ids.every(id=>byId.has(id))||
+      !Array.isArray(saved.results)||saved.results.length!==4||
+      !saved.results.every(r=>r===null||(typeof r==="object"&&typeof r.isNew==="boolean"&&Number.isSafeInteger(r.earned)&&r.earned>=0)))return false;
+    hand=saved.ids.map(id=>byId.get(id));results=saved.results;discoveryId=null;isDiscovery=false;return true;
+  }catch{return false;}
+}
+const restoredChamberHand=takeChamberHand();
+if(restorePending()||restoredChamberHand) renderHand(false,true); else {updateModeUI();refreshCollectionCount();}
+window.addEventListener("sigils:leaving-chamber",rememberChamberHand);
+window.addEventListener("pageshow",event=>{
+  if(!event.persisted)return;
+  try{sessionStorage.removeItem(chamberHandKey);}catch{}
+  if(syncReset())return;
+  if(restorePending())renderHand(false,true);
+  else refreshCollectionCount();
+});
 summon.addEventListener("click",summonFour);
 discoverySummon.addEventListener("click",summonDiscovery);
 resetButton.addEventListener("click",()=>resetDialog.showModal());

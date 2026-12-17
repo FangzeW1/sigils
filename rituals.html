@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-chamber="rituals">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -8,13 +8,18 @@
 <title>Rituals · Sigils</title>
 <link rel="stylesheet" href="sigils.css?v=ritual-1">
 <link rel="stylesheet" href="rituals.css?v=3">
+<link rel="stylesheet" href="chamber-nav.css?v=1">
+<script src="chamber-nav.js?v=1"></script>
 <script type="module" src="rituals.js?v=3"></script>
 </head>
 <body class="ritual-page">
 <header class="topbar">
-<a class="back" href="index.html">← Return to Sigils</a>
+
 <nav class="topbar-links" aria-label="Game navigation"><span class="essence-balance"><span class="essence-gem" aria-hidden="true">✧</span> <strong id="balance">0</strong> essence</span><a class="collection-link" href="collection.html">✦ Collection</a></nav>
 </header>
+<a href="index.html" class="chamber-arrow chamber-arrow-prev" data-chamber-link="draw" aria-label="Return to Sigils">
+  <span class="chamber-arrow-mark" aria-hidden="true"><i></i><b></b><i></i></span><span class="chamber-arrow-label">Sigils</span>
+</a>
 <main class="ritual-main">
 <section class="heading ritual-heading"><div class="celestial-line" aria-hidden="true"><i></i><span>✦</span><i></i></div><h1>Rituals</h1><p>Arrange your emblems, build resonance, and earn essence.</p></section>
 <section id="intro" class="ritual-intro" hidden>

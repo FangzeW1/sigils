@@ -1,0 +1,90 @@
+/* Two adjacent chambers: controls dissolve, then the viewport moves horizontally. */
+@view-transition { navigation: auto; }
+
+html[data-chamber] { overflow-x: clip; }
+html[data-chamber] body { overflow-x: clip; }
+.ritual-page .topbar { justify-content: flex-end; }
+.chamber-arrow {
+  --arrow-ink: #d9be89;
+  position: fixed; z-index: 5; top: 48%; transform: translateY(-50%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px;
+  width: 60px; min-height: 84px; text-decoration: none; color: var(--arrow-ink);
+  border-radius: 9px; cursor: pointer;
+  transition: color .2s, opacity .18s;
+}
+.chamber-arrow-next { right: clamp(4px,1.5vw,24px); }
+.chamber-arrow-prev { left: clamp(4px,1.5vw,24px); }
+.chamber-arrow-mark {
+  width: 47px; height: 47px; position: relative; display: grid; place-items: center;
+  border: 1px solid #c8ab7355; border-radius: 50%;
+  background: radial-gradient(circle,#c8ab7316,transparent 75%);
+  box-shadow: 0 0 16px #c8ab730c;
+  transition: transform .22s, border-color .22s, box-shadow .22s;
+}
+.chamber-arrow-mark::before{
+  content:"";position:absolute;inset:4px;border:1px solid #c8ab7328;border-radius:50%;
+}
+.chamber-arrow-mark b {
+  display:block;width:17px;height:17px;border-right:2px solid currentColor;border-top:2px solid currentColor;
+  transform: translateX(-3px) rotate(45deg); border-radius:1px;
+}
+.chamber-arrow-prev .chamber-arrow-mark b { transform: translateX(3px) rotate(-135deg); }
+.chamber-arrow-mark i {
+  position:absolute;width:4px;height:4px;background:currentColor;transform:rotate(45deg);
+  top:-2px;left:calc(50% - 2px);opacity:.85;
+}
+.chamber-arrow-mark i:last-child { top:auto;bottom:-2px; }
+.chamber-arrow-label { font-family:Georgia,serif;font-size:.73rem;letter-spacing:.03em; }
+.chamber-arrow:hover,.chamber-arrow:focus-visible { color:#f4dda5; }
+.chamber-arrow:hover .chamber-arrow-mark,.chamber-arrow:focus-visible .chamber-arrow-mark {
+  border-color:#e2c78e;box-shadow:0 0 22px #d8b97c35;transform:translateX(3px);
+}
+.chamber-arrow-prev:hover .chamber-arrow-mark,.chamber-arrow-prev:focus-visible .chamber-arrow-mark { transform:translateX(-3px); }
+.chamber-arrow:focus-visible { outline:2px solid #e9c982;outline-offset:2px; }
+/* Side gutters protect the cards and panels from being covered by the arrows. */
+@media(min-width:960px) {
+  .sigils-game main,.ritual-page .ritual-main { padding-inline: max(82px,5vw);box-sizing:content-box; }
+  .ritual-page .ritual-main { max-width:1100px; }
+  .sigils-game main { max-width:1130px;margin-inline:auto; }
+}
+@media(max-width:959px) {
+  .chamber-arrow { position:absolute;top:86px;transform:none;width:52px;min-height:66px;gap:5px; }
+  .chamber-arrow-mark { width:39px;height:39px; }
+  .chamber-arrow-mark b { width:14px;height:14px; }
+  .chamber-arrow-label { font-size:.68rem; }
+  .chamber-arrow-next { right:8px; }.chamber-arrow-prev{left:8px;}
+}
+@media(max-width:480px) {
+  .chamber-arrow { top:76px;width:48px; }
+  .chamber-arrow-mark { width:35px;height:35px; }
+  .chamber-arrow-mark b { width:12px;height:12px; }
+}
+/* Fade the navigation and action controls, not the emblems being panned. */
+html[data-chamber] :is(.topbar,.draw-buttons,.game-controls,.chamber-arrow,.ritual-reference,.ritual-primary,.ritual-secondary,.collection-play) {
+  transition:opacity 180ms ease;
+}
+html[data-chamber][data-pan-stage="depart"] :is(.topbar,.draw-buttons,.game-controls,.chamber-arrow,.ritual-reference,.ritual-primary,.ritual-secondary,.collection-play),
+html[data-chamber][data-pan-stage="arrive"] :is(.topbar,.draw-buttons,.game-controls,.chamber-arrow,.ritual-reference,.ritual-primary,.ritual-secondary,.collection-play) {
+  opacity:0;pointer-events:none;
+}
+html[data-pan-stage="depart"] body,html[data-pan-stage="arrive"] body { pointer-events:none; }
+::view-transition-group(root) { animation-duration:560ms;animation-timing-function:cubic-bezier(.45,0,.18,1); }
+::view-transition-image-pair(root) { isolation:isolate; }
+html[data-chamber="rituals"]::view-transition-old(root) { animation:chamber-out-left 560ms cubic-bezier(.45,0,.18,1) both;mix-blend-mode:normal; }
+html[data-chamber="rituals"]::view-transition-new(root) { animation:chamber-in-right 560ms cubic-bezier(.45,0,.18,1) both;mix-blend-mode:normal; }
+html[data-chamber="draw"]::view-transition-old(root) { animation:chamber-out-right 560ms cubic-bezier(.45,0,.18,1) both;mix-blend-mode:normal; }
+html[data-chamber="draw"]::view-transition-new(root) { animation:chamber-in-left 560ms cubic-bezier(.45,0,.18,1) both;mix-blend-mode:normal; }
+@keyframes chamber-out-left { from{transform:translateX(0)} to{transform:translateX(-100%)} }
+@keyframes chamber-out-right { from{transform:translateX(0)} to{transform:translateX(100%)} }
+@keyframes chamber-in-right { from{transform:translateX(100%)} to{transform:translateX(0)} }
+@keyframes chamber-in-left { from{transform:translateX(-100%)} to{transform:translateX(0)} }
+/* Fallback when native cross-document view transitions are unavailable. */
+html[data-chamber="draw"][data-fallback-pan="out"] body { animation:chamber-out-left 270ms ease-in both; }
+html[data-chamber="rituals"][data-fallback-pan="out"] body { animation:chamber-out-right 270ms ease-in both; }
+html[data-chamber="draw"][data-fallback-pan="in"] body { animation:chamber-in-left 310ms ease-out both; }
+html[data-chamber="rituals"][data-fallback-pan="in"] body { animation:chamber-in-right 310ms ease-out both; }
+@media(prefers-reduced-motion:reduce){
+  @view-transition { navigation:none; }
+  html[data-chamber] :is(.topbar,.draw-buttons,.game-controls,.chamber-arrow,.ritual-reference,.ritual-primary,.ritual-secondary,.collection-play) { transition:none; }
+  html[data-fallback-pan] body { animation:none!important; }
+}
