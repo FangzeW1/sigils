@@ -224,3 +224,7 @@
   .ritual-page .chamber-arrow-prev .chamber-arrow-mark{width:30px;height:30px}
   .ritual-page .chamber-arrow-prev .chamber-arrow-label{display:none}
 }
+
+/* Center the sole action in the existing two-row action area after completion. */
+.ritual-score-actions:has(#again:not([hidden])) #again{grid-row:1/-1;grid-column:1/-1;align-self:center;height:auto;min-height:41px}
+@media(max-height:800px){.ritual-score-actions:has(#again:not([hidden])) #again{min-height:29px}}
