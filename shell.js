@@ -1,4 +1,4 @@
-import { createMusicEngine } from "./music-engine.js?v=4";
+import { createMusicEngine } from "./music-engine.js?v=5";
 const music=createMusicEngine();
 window.sigilsMusic=music;
 const frame=document.getElementById("sigils-screen");
