@@ -76,9 +76,7 @@
     };
     if(reduced()){go();return;}
     root.dataset.panStage="depart";
-    setTimeout(()=>{
-      if(native)go();
-      else{root.dataset.fallbackPan="out";setTimeout(go,280);}
-    },190);
+    if(native)go();
+    else{root.dataset.fallbackPan="out";setTimeout(go,280);}
   });
 })();
