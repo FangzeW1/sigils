@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#10151b">
+  <title>Sigils</title>
+  <link rel="stylesheet" href="sigils.css?v=nameless-1">
+  <script type="module" src="game.js?v=nameless-1"></script>
+</head>
+<body class="sigils-game">
+  <header class="topbar">
+    <a href="https://fangzew1.github.io/portfolio-research/projects.html" class="back"><span aria-hidden="true">←</span> Portfolio</a>
+    <a class="collection-link" href="collection.html"><span aria-hidden="true">✦</span> Collection <span id="collection-count" class="collection-count" aria-label="Emblems discovered"></span></a>
+  </header>
+  <main>
+    <section class="chamber" aria-labelledby="title">
+      <div class="heading">
+        <div class="celestial-line" aria-hidden="true"><i></i><span>✦</span><i></i></div>
+        <h1 id="title">Sigils</h1>
+        <p>Draw four emblems. See what finds you.</p>
+      </div>
+      <div id="draw" class="draw" aria-label="Drawn emblems">
+        <div class="slot placeholder"><div class="empty-medallion" aria-hidden="true"><span>✧</span></div></div>
+        <div class="slot placeholder"><div class="empty-medallion" aria-hidden="true"><span>✧</span></div></div>
+        <div class="slot placeholder"><div class="empty-medallion" aria-hidden="true"><span>✧</span></div></div>
+        <div class="slot placeholder"><div class="empty-medallion" aria-hidden="true"><span>✧</span></div></div>
+      </div>
+      <div class="actions">
+        <p class="essence-balance"><span class="essence-gem" aria-hidden="true">✧</span> <strong id="essence-count">0</strong> essence</p>
+        <div class="draw-buttons">
+          <button id="summon" type="button"><span aria-hidden="true">✦</span> Draw four emblems</button>
+          <button id="discovery-summon" type="button" disabled><span aria-hidden="true">✧</span> Discovery draw <span class="discovery-cost" id="discovery-cost">12 essence</span></button>
+        </div>
+        <p class="hint" id="discovery-hint">Duplicates earn essence. Discovery draws guarantee a new emblem.</p>
+        <p class="hint" id="mode-hint">Draw four cards, then click each to reveal its emblem.</p>
+        <p class="hint storage-warning" id="collection-warning" hidden>Collection progress cannot be saved in this browser.</p>
+        <p class="sr-only" id="announcement" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+  <footer class="game-controls">
+  <fieldset class="mode-switch" aria-label="Draw mode">
+    <legend>Draw mode</legend>
+    <div class="mode-options">
+      <label><input type="radio" name="draw-mode" value="flip" checked><span>Flip</span></label>
+      <label><input type="radio" name="draw-mode" value="instant"><span>Instant</span></label>
+    </div>
+  </fieldset>
+    <button id="reset-progress" type="button">Reset progress</button>
+  </footer>
+  <dialog id="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-description">
+    <h2 id="reset-title">Are you sure?</h2>
+    <p id="reset-description">This permanently erases all your discovered emblems, essence, and unfinished draws on this browser. Your draw-mode preference will stay the same. This cannot be undone.</p>
+    <div class="reset-dialog-actions">
+      <button id="reset-cancel" type="button" autofocus>Cancel</button>
+      <button id="reset-confirm" type="button">Reset progress</button>
+    </div>
+  </dialog>
+</body>
+</html>
