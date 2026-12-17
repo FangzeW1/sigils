@@ -24,7 +24,7 @@ export function linkValue(a,b,focus=false){
 }
 export function makeRitual(catalog,owned,random=Math.random){
   const pool=catalog.filter(e=>owned.has(e.id));
-  if(pool.length<8)return null;
+  if(pool.length<10)return null;
   for(let i=pool.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
   const offer=pool.slice(0,10);
   const diversity=new Set(offer.map(familyOf)).size;
