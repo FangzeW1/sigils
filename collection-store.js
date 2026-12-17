@@ -1,4 +1,4 @@
-import { makeRitual, scoreRitual, validBoard } from "./ritual-engine.js?v=8";
+import { makeRitual, scoreRitual, validBoard } from "./ritual-engine.js?v=10";
 import { drawDiscoveryEmblems } from "./draw.js";
 
 export const COLLECTION_KEY = "sigils-collection-v1"; // legacy ID array
