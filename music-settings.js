@@ -5,7 +5,19 @@ function init(){
  const bar=document.querySelector(".topbar");if(!bar)return;
  const button=document.createElement("button");button.type="button";button.className="sig-settings-button";button.textContent="⚙ Settings";
  const portfolio=bar.querySelector('a[href*="portfolio-research"]');
- if(portfolio)portfolio.replaceWith(button);else bar.prepend(button);
+ if(portfolio)portfolio.remove();
+ const nav=bar.querySelector(".topbar-links");
+ if(nav)nav.append(button);else bar.append(button);
+ if(location.pathname.endsWith("collection.html")){
+   bar.querySelectorAll("a").forEach(a=>a.remove());
+   const back=document.createElement("a");back.className="collection-link";back.textContent="Return";
+   let from="index.html";try{const saved=sessionStorage.getItem("sigils-collection-from");if(saved==="rituals.html")from=saved;}catch{}
+   back.href=from;bar.insertBefore(back,button);bar.style.justifyContent="flex-end";bar.style.gap="8px";
+ }else{
+   bar.style.justifyContent="flex-end";
+   const link=bar.querySelector('a[href="collection.html"]');
+   link?.addEventListener("click",()=>{try{sessionStorage.setItem("sigils-collection-from",location.pathname.endsWith("rituals.html")?"rituals.html":"index.html");}catch{}});
+ }
  const style=document.createElement("style");style.textContent=`
 .sig-settings-button{background:transparent;color:#d9bc80;border:1px solid #8b744b;border-radius:5px;padding:8px 13px;font:inherit;cursor:pointer}
 .sig-settings-dialog{box-sizing:border-box;width:min(420px,calc(100% - 28px));max-height:90dvh;overflow:auto;background:#141a22;color:#e9dfcc;border:1px solid #92794d;border-radius:12px;padding:24px;box-shadow:0 12px 60px #0009;font:inherit}
@@ -21,6 +33,9 @@ function init(){
 .sig-settings-dialog small{color:#b5aa97}
 .sig-settings-dialog a{color:#e5c68b}
 .sig-settings-dialog details{margin-top:18px;font-size:.85rem}
+.sig-settings-dialog summary{cursor:pointer;border:1px solid #806c48;border-radius:5px;padding:10px;color:#e5c68b}
+.sig-settings-dialog summary:hover{background:#252b34}
+@media(max-width:480px){.sig-settings-button{padding:7px 8px;font-size:.76rem}}
 .sig-settings-dialog button:focus-visible,.sig-settings-button:focus-visible{outline:2px solid #e5c68b;outline-offset:3px}
 `;document.head.append(style);
  const dialog=document.createElement("dialog");dialog.className="sig-settings-dialog";dialog.setAttribute("aria-labelledby","ss-title");
@@ -31,7 +46,7 @@ function init(){
  <label for="ss-track">Track</label><select id="ss-track"></select>
  <p><label for="ss-mode">Playback mode</label><select id="ss-mode"><option value="shuffle">Shuffle</option><option value="sequential">Sequential</option><option value="repeat">Repeat track</option></select></p>
  <details><summary>Music credits</summary><p>Magic Forest — Kevin MacLeod (CC BY 4.0)<br>First Light Particles — Yoiyami (CC0)<br>Mysterious Calm — bart (CC BY 3.0)<br>Heavenly Loop — isaiah658 (CC0)<br>Mystical Piano — Indieteur (CC0)</p><a href="https://github.com/FangzeW1/sigils/blob/main/audio/CREDITS.md" target="_blank" rel="noopener">Full credits and licenses</a></details>
- <p><a href="https://fangzew1.github.io/portfolio-research/projects.html" target="_blank" rel="noopener">Return to portfolio</a></p>`;
+`;
  document.body.append(dialog);const q=s=>dialog.querySelector(s);
  for(const t of music.getState().tracks){const o=document.createElement("option");o.value=t.id;o.textContent=t.title;q("#ss-track").append(o);}
  button.onclick=()=>dialog.showModal();q("[data-close]").onclick=()=>dialog.close();
