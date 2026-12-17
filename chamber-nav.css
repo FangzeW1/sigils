@@ -1,4 +1,4 @@
-/* Two adjacent chambers: controls dissolve, then the viewport moves horizontally. */
+/* Two adjacent chambers: the viewport moves horizontally. */
 @view-transition { navigation: auto; }
 
 html[data-chamber] { overflow-x: clip; }
@@ -58,14 +58,6 @@ html[data-chamber] body { overflow-x: clip; }
   .chamber-arrow { top:76px;width:48px; }
   .chamber-arrow-mark { width:35px;height:35px; }
   .chamber-arrow-mark b { width:12px;height:12px; }
-}
-/* Fade the navigation and action controls, not the emblems being panned. */
-html[data-chamber] :is(.topbar,.draw-buttons,.game-controls,.chamber-arrow,.ritual-reference,.ritual-primary,.ritual-secondary,.collection-play) {
-  transition:opacity 180ms ease;
-}
-html[data-chamber][data-pan-stage="depart"] :is(.topbar,.draw-buttons,.game-controls,.chamber-arrow,.ritual-reference,.ritual-primary,.ritual-secondary,.collection-play),
-html[data-chamber][data-pan-stage="arrive"] :is(.topbar,.draw-buttons,.game-controls,.chamber-arrow,.ritual-reference,.ritual-primary,.ritual-secondary,.collection-play) {
-  opacity:0;pointer-events:none;
 }
 html[data-pan-stage="depart"] body,html[data-pan-stage="arrive"] body { pointer-events:none; }
 ::view-transition-group(root) { animation-duration:560ms;animation-timing-function:cubic-bezier(.45,0,.18,1); }
