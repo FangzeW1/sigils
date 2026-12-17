@@ -388,3 +388,7 @@ main { position: relative; padding: 28px 24px 60px; }
 .collection-emblem:has(.anomalous) .medallion { overflow: visible; }
 .collection-emblem:has(.anomalous) .medallion { clip-path: inset(-3px); }
 .collection-emblem:has(.anomalous) .medallion canvas { transform: none; }
+
+
+.topbar-links { display:flex; gap:8px; align-items:center; }
+@media(max-width:420px){.topbar-links{gap:5px}.topbar-links .collection-link{padding:7px 8px;font-size:.76rem}.topbar-links .collection-link>span:first-child{display:none}}

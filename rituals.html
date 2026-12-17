@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#10151b">
+<title>Rituals · Sigils</title>
+<link rel="stylesheet" href="sigils.css?v=ritual-1">
+<link rel="stylesheet" href="rituals.css?v=1">
+<script type="module" src="rituals.js?v=1"></script>
+</head>
+<body class="ritual-page">
+<header class="topbar">
+<a class="back" href="index.html">← Return to Sigils</a>
+<nav class="topbar-links" aria-label="Game navigation"><span class="essence-balance"><span class="essence-gem" aria-hidden="true">✧</span> <strong id="balance">0</strong> essence</span><a class="collection-link" href="collection.html">✦ Collection</a></nav>
+</header>
+<main class="ritual-main">
+<section class="heading ritual-heading"><div class="celestial-line" aria-hidden="true"><i></i><span>✦</span><i></i></div><h1>Rituals</h1><p>Form connections between your collected emblems.</p></section>
+<section id="intro" class="ritual-intro" hidden>
+<div class="empty-medallion" aria-hidden="true"><span>✧</span></div>
+<h2 id="intro-title">The circle awaits</h2>
+<p id="intro-text"></p><button class="ritual-primary" id="start">Begin ritual</button><a id="draw-link" class="collection-play" href="index.html" hidden>Draw emblems</a>
+</section>
+<section id="play" hidden>
+<div class="ritual-layout">
+<aside class="ritual-panel ritual-guide">
+<h2>Ritual objective</h2><p id="goal-text"></p><div id="goal-progress" class="goal-progress"></div>
+<div class="ritual-rule"></div><h2>Connections</h2>
+<p><span class="line-key same"></span> Same family <b>+3 ring / +2 focus</b></p>
+<p><span class="line-key related"></span> Related families <b>+2 ring / +1 focus</b></p>
+<details><summary>Family affinities</summary><div id="families"></div></details>
+<p class="ritual-small">Rarer emblems contribute more power. Select an emblem below, then a socket. Select a filled socket to move or swap its emblem; tap it again to return it.</p>
+</aside>
+<div class="ritual-circle-wrap">
+<div id="board" class="ritual-circle" aria-label="Ritual board"><svg class="ritual-lines" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="191" class="outer-ring"/><circle cx="200" cy="200" r="184" class="inner-ring"/><circle cx="200" cy="200" r="148" class="guide-ring"/><g id="links"></g></svg><div id="sockets"></div></div>
+<div id="board-status" class="ritual-status" role="status"></div>
+</div>
+<aside class="ritual-panel ritual-score">
+<h2>Resonance</h2><div class="score-value" id="total">0</div><div class="score-tier" id="tier">Unresolved</div>
+<dl><div><dt>Emblem power</dt><dd id="power">0</dd></div><div><dt>Ring connections</dt><dd id="ring">0</dd></div><div><dt>Focus connections</dt><dd id="focus">0</dd></div><div><dt>Objective bonus</dt><dd id="bonus">0</dd></div></dl>
+<div class="ritual-reward"><span>Essence reward</span><strong id="reward">✧ 0</strong></div>
+<button class="ritual-primary" id="complete" disabled>Complete ritual</button><button class="ritual-secondary" id="clear">Clear board</button><button class="ritual-primary" id="again" hidden>Next ritual</button>
+<details><summary>Reward thresholds</summary><div id="thresholds"></div></details>
+</aside>
+</div>
+<section class="ritual-rack"><div class="rack-head"><h2>Available emblems</h2><span id="rack-status"></span></div><div id="offer" class="ritual-offer"></div></section>
+</section>
+<p id="storage-warning" class="storage-warning" hidden>Progress cannot be saved in this browser.</p>
+</main>
+</body>
+</html>

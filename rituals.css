@@ -1,0 +1,54 @@
+.ritual-page .topbar .essence-balance{margin:0;white-space:nowrap}
+.ritual-main{max-width:1230px;margin:auto;padding:0 22px 30px}
+.ritual-heading{text-align:center;padding:0 0 20px}
+.ritual-heading h1{font-size:clamp(2.8rem,6vw,4.3rem);margin:5px 0 10px}
+.ritual-layout{display:grid;grid-template-columns:minmax(185px,1fr) minmax(300px,420px) minmax(185px,1fr);gap:24px;align-items:center;max-width:1040px;margin:auto}
+.ritual-panel{border:1px solid var(--line);border-radius:10px;padding:18px;background:linear-gradient(145deg,#232b34b3,#151c24c9);min-width:0}
+.ritual-panel h2,.rack-head h2,.ritual-intro h2{font-family:Georgia,serif;font-weight:400;font-size:1.2rem;margin:0 0 10px;color:#e9d7b5}
+.ritual-panel p{font-size:.82rem;line-height:1.5;color:#c8c5bf;margin:9px 0}
+.ritual-panel b{display:block;font-weight:400;font-size:.7rem;color:#a8a8a6;margin-left:21px}
+.ritual-panel .ritual-small{font-size:.74rem;color:var(--muted);margin-top:15px}
+.ritual-rule{height:1px;background:var(--line);margin:16px 0}
+.goal-progress{color:#e6ce94;font-size:.81rem;font-variant-numeric:tabular-nums}
+.goal-progress.met{color:#a9d39b}
+.line-key{display:inline-block;width:14px;border-top:2px solid #c9b17c;vertical-align:middle;margin-right:5px}.line-key.related{border-color:#88c4cb;border-top-style:dashed}
+.ritual-panel details{font-size:.72rem;color:var(--muted);margin-top:12px}.ritual-panel summary{cursor:pointer}.ritual-panel details p{font-size:.69rem;margin:6px 0}
+.ritual-circle{position:relative;width:100%;aspect-ratio:1;isolation:isolate;background:radial-gradient(circle,#23333f70,transparent 70%)}
+.ritual-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none}
+.outer-ring{stroke:#c8ab733b;stroke-width:1}.inner-ring{stroke:#c8ab732a;stroke-dasharray:2 6}.guide-ring{stroke:#c8ab731f;stroke-width:1}
+.ritual-lines line{stroke:#81909c30;stroke-width:1.4;transition:stroke .2s}
+.ritual-lines line.related{stroke:#89c8cc;stroke-width:2;stroke-dasharray:4 3;filter:drop-shadow(0 0 3px #88c4cb)}
+.ritual-lines line.same{stroke:#e2c689;stroke-width:2.5;filter:drop-shadow(0 0 4px #d4b574)}
+.ritual-socket{position:absolute;transform:translate(-50%,-50%);width:24%;aspect-ratio:1;border:1px solid #a18d635e;border-radius:50%;display:grid;place-items:center;background:#171f28;color:#c8ab73;font:inherit;cursor:pointer;padding:0}
+.ritual-socket.is-focus{width:27%;border:1px solid #d3b680a6;box-shadow:0 0 18px #c8ab731c}
+.ritual-socket:empty::after{content:"✧";font-size:1.5rem;opacity:.5}
+.ritual-socket.is-focus:empty::after{content:"Focus";font: .78rem Georgia,serif;opacity:.8}
+.ritual-socket.filled{border-color:transparent;background:#172029}
+.ritual-socket.available:hover,.ritual-socket.available:focus-visible{border-color:#f5dca8;box-shadow:0 0 20px #e8c78244}
+.ritual-socket canvas{width:100%;height:100%;display:block}
+.ritual-status{text-align:center;color:var(--muted);font-size:.76rem;min-height:1.3em;margin-top:8px}
+.ritual-score{text-align:center}
+.score-value{font:3.5rem/1 Georgia,serif;color:#f0dbab;font-variant-numeric:tabular-nums}
+.score-tier{font-size:.75rem;color:#d1b984;margin-top:4px}
+.ritual-score dl{margin:15px 0;font-size:.75rem;color:#c8c5bf}.ritual-score dl div{display:flex;justify-content:space-between;gap:8px;margin:8px 0}.ritual-score dd{margin:0;color:#e9d7b5;font-variant-numeric:tabular-nums}
+.ritual-reward{border-top:1px solid var(--line);padding:12px 0;display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:#c8c5bf}.ritual-reward strong{color:#efd69e;font-size:1rem}
+.ritual-primary,.ritual-secondary{border:1px solid #d5b67e;border-radius:6px;font:600 .85rem system-ui;cursor:pointer;padding:10px 14px;color:#252118;background:linear-gradient(135deg,#e6cd98,#b6975c);min-height:41px}
+.ritual-score button{width:100%;margin:3px 0}.ritual-secondary{background:transparent;color:#b9b8ae;border-color:var(--line)}
+.ritual-primary:disabled,.ritual-secondary:disabled{opacity:.4;cursor:default}.ritual-primary:not(:disabled):hover{filter:brightness(1.13)}.ritual-secondary:hover{color:#f0dbab}
+.ritual-page button:focus-visible,.ritual-page summary:focus-visible{outline:2px solid #e9c982;outline-offset:3px}
+.ritual-rack{max-width:1100px;margin:18px auto 0;border-top:1px solid var(--line);padding-top:13px}
+.rack-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.rack-head h2{margin-bottom:8px}.rack-head>span{font-size:.75rem;color:var(--muted)}
+.ritual-offer{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:7px}
+.ritual-card{display:flex;align-items:center;flex-direction:column;min-width:0;padding:6px 3px 8px;border-radius:8px;border:1px solid #ad926b2a;background:#1b242caa;color:var(--ink);cursor:pointer;font:inherit;transition:border-color .18s,background .18s}
+.ritual-card canvas{width:100%;aspect-ratio:1;display:block}
+.ritual-card .card-name{font: .91rem Georgia,serif;overflow-wrap:anywhere;margin:3px 0;line-height:1.1}
+.ritual-card .card-family{font-size:.65rem;color:var(--family);line-height:1.35}
+.ritual-card .card-power{font-size:.65rem;color:var(--muted);margin-top:2px}
+.ritual-card:hover,.ritual-card.selected{border-color:var(--family);background:#29343e}
+.ritual-card.selected{box-shadow:0 0 12px color-mix(in srgb,var(--family) 25%,transparent)}
+.ritual-card.used{opacity:.35;cursor:default}
+.ritual-intro{text-align:center;margin:45px auto;max-width:430px}.ritual-intro .empty-medallion{margin:0 auto 25px}.ritual-intro p{color:var(--muted);line-height:1.6}.ritual-intro button,.ritual-intro a{margin:12px auto}
+.ritual-page [hidden]{display:none!important}
+@media(max-width:860px){.ritual-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.ritual-circle-wrap{grid-row:1;grid-column:1/-1;width:min(100%,420px);justify-self:center}.ritual-guide,.ritual-score{align-self:stretch}.ritual-offer{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:480px){.ritual-main{padding-inline:12px}.ritual-panel{padding:12px}.ritual-panel h2{font-size:1.05rem}.ritual-page .topbar{padding-inline:12px}.ritual-page .topbar .essence-balance{font-size:.68rem;gap:4px}.ritual-page .topbar .essence-balance strong{font-size:.85rem}.ritual-page .topbar .collection-link{padding:7px;font-size:.72rem}.ritual-offer{grid-template-columns:repeat(4,minmax(0,1fr))}.ritual-card .card-name{font-size:.78rem}}
+.ritual-socket.selected{border-color:#e7ca8e;box-shadow:0 0 17px #e8c78266}

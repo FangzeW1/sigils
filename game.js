@@ -1,7 +1,7 @@
-import { emblems } from "./catalog.js?v=polish-1";
-import { paint } from "./emblem-art.js?v=polish-1";
-import { installUnlockShortcut } from "./testing-shortcut.js?v=polish-1";
-import { createCollection, DISCOVERY_COST } from "./collection-store.js?v=polish-1";
+import { emblems } from "./catalog.js?v=ritual-1";
+import { paint } from "./emblem-art.js?v=ritual-1";
+import { installUnlockShortcut } from "./testing-shortcut.js?v=ritual-1";
+import { createCollection, DISCOVERY_COST } from "./collection-store.js?v=ritual-1";
 import { drawEmblems, validateCatalog } from "./draw.js";
 
 validateCatalog(emblems);
@@ -55,7 +55,7 @@ function refreshCollectionCount() {
     ? "Reveal all four cards to finish your Discovery draw."
     : discovered===emblems.length
       ? "Collection complete! Keep earning essence for future emblems."
-      : "Duplicates earn essence. Discovery draws guarantee at least one new emblem.";
+      : "Earn essence through rituals or higher-rarity duplicates. Discovery draws guarantee a new emblem.";
   collectionWarning.hidden=collection.persistent;
 }
 
@@ -91,7 +91,7 @@ function claimPosition(i) {
 }
 function rewardText(result){
   if(!result) return "";
-  return result.isNew?"New discovery":result.earned>0?"+"+result.earned+" essence":"Already revealed";
+  return result.isNew?"New discovery":result.earned>0?"+"+result.earned+" essence":"Duplicate · no essence";
 }
 
 function makeCard(emblem, i, animate = true, restore = false) {
@@ -238,3 +238,4 @@ if(typeof window!=="undefined") window.addEventListener("storage",()=>{
 });
 
 installUnlockShortcut(collection,emblems,()=>{refreshCollectionCount();announcement.textContent="Testing: all emblems unlocked.";});
+
