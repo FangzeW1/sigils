@@ -26,7 +26,7 @@ export function createMusicEngine(){
   const gain=()=>state.muted||document.hidden?0:state.volume;
   const src=id=>new URL("audio/"+id+".mp3",import.meta.url).href;
   function makePlayer(id){
-    const audio=new Audio(src(id));audio.preload="auto";audio.volume=0;
+    const audio=new Audio(src(id));audio.preload="auto";audio.volume=0;audio.muted=document.hidden;audio.addEventListener("playing",()=>{if(document.hidden||state.paused){audio.muted=true;audio.pause();}});
     audio.addEventListener("timeupdate",()=>{if(audio===active&&!fade&&!switching&&Number.isFinite(audio.duration)&&audio.duration>0&&audio.duration-audio.currentTime<=CROSSFADE)advance();});
     audio.addEventListener("ended",()=>{if(audio===active&&!fade&&!switching)advance();});
     audio.addEventListener("error",()=>{if(audio===active&&!fade&&!switching){setTimeout(()=>{if(audio===active)advance();},500);}});
@@ -100,9 +100,9 @@ export function createMusicEngine(){
     }catch{/* Browser requires another deliberate gesture. */}
     finally{unlocking=false;}
   }
-  function unlock(){start();}
+  function unlock(){if(document.hidden||state.paused)return;if(started){if(active?.paused&&!switching){active.muted=false;active.play().catch(()=>{});}}else start();}
   function pause(){++iteration;switching=false;state.paused=true;stopFade();active?.pause();persist();emit();}
-  function play(){state.paused=false;persist();if(!document.hidden){if(started){active?.play().catch(()=>{});}else start();}emit();}
+  function play(){state.paused=false;if(active&&!document.hidden)active.muted=false;persist();if(!document.hidden){if(started){active?.play().catch(()=>{});}else start();}emit();}
   function setVolume(value){state.volume=clamp(value);if(active)active.volume=gain();if(incoming)incoming.volume=gain();persist();emit();}
   function setMuted(value){state.muted=!!value;setVolume(state.volume);}
   function setMode(mode){if(!["shuffle","sequential","repeat"].includes(mode))return;state.mode=mode;queue=[];persist();emit();}
@@ -110,22 +110,26 @@ export function createMusicEngine(){
   function next(){heavenlyPlays=0;if(state.mode==="repeat")switchTo(state.selected);else switchTo(nextId());}
   function previous(){if(index>0){const id=history[index-1];index--;switchTo(id,{record:false});}}
   function getState(){return {...state,started,track:TRACKS.find(t=>t.id===state.selected),tracks:TRACKS};}
-  document.addEventListener("visibilitychange",()=>{
+  function syncVisibility(){
     if(document.hidden){
+      for(const player of [active,incoming])if(player){player.muted=true;player.pause();}
       ++iteration;switching=false;
       // Keep the selected incoming track if a transition was underway.
       if(incoming&&!fade){active?.pause();active=incoming;incoming=null;}
       stopFade();active?.pause();
     }else if(!state.paused){
-      if(active)active.volume=gain();
+      if(active){active.muted=false;active.volume=gain();}
       if(started)active?.play().catch(()=>{});else start();
     }
-  });
+  }
+  document.addEventListener("visibilitychange",syncVisibility,true);
+  window.addEventListener("pagehide",()=>{for(const player of [active,incoming])if(player){player.muted=true;player.pause();}});
+  window.addEventListener("pageshow",syncVisibility);
   document.addEventListener("pointerdown",unlock,{passive:true});
   document.addEventListener("keydown",unlock);
   // Gestures in the same-origin chamber iframe also unlock the shell audio.
   window.addEventListener("message",event=>{
     if(event.origin===location.origin&&event.data?.type==="sigils:gesture")unlock();
   });
-  return {unlock,getState,subscribe(fn){listeners.add(fn);fn(getState());return()=>listeners.delete(fn);},play,pause,next,previous,select,setVolume,setMuted,setMode};
+  return {unlock,syncVisibility,getState,subscribe(fn){listeners.add(fn);fn(getState());return()=>listeners.delete(fn);},play,pause,next,previous,select,setVolume,setMuted,setMode};
 }
