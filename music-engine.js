@@ -7,8 +7,8 @@ export const TRACKS=Object.freeze([
   {id:"mystical-piano",title:"Mystical Piano",artist:"Indieteur"}
 ]);
 const KEY="sigils-music-preferences-v1";
-const CROSSFADE=2;
-const DEFAULTS={volume:0.25,muted:false,mode:"shuffle",paused:false,selected:"magic-forest"};
+const FADE_OUT=5, FADE_IN=4, GAP=3000;
+const DEFAULTS={volume:0.20,muted:false,mode:"shuffle",paused:false,selected:"magic-forest"};
 const clamp=value=>Math.min(1,Math.max(0,Number(value)||0));
 function shuffle(items){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 export function createMusicEngine(){
@@ -18,7 +18,8 @@ export function createMusicEngine(){
   state.mode=["shuffle","sequential","repeat"].includes(state.mode)?state.mode:"shuffle";
   state.selected=TRACKS.some(t=>t.id===state.selected)?state.selected:DEFAULTS.selected;
   state.muted=!!state.muted;state.paused=!!state.paused;
-  let switching=false;
+  let switching=false,gapTimer=null;
+  const cancelGap=()=>{clearTimeout(gapTimer);gapTimer=null;};
   let queue=[],history=[],index=-1,active=null,incoming=null,fade=null,started=false,unlocking=false,iteration=0,heavenlyPlays=0;
   const listeners=new Set();
   const emit=()=>{const snapshot=getState();listeners.forEach(fn=>fn(snapshot));};
@@ -27,10 +28,21 @@ export function createMusicEngine(){
   const src=id=>new URL("audio/"+id+".mp3",import.meta.url).href;
   function makePlayer(id){
     const audio=new Audio(src(id));audio.preload="auto";audio.volume=0;audio.muted=document.hidden;audio.addEventListener("playing",()=>{if(document.hidden||state.paused){audio.muted=true;audio.pause();}});
-    audio.addEventListener("timeupdate",()=>{if(audio===active&&!fade&&!switching&&Number.isFinite(audio.duration)&&audio.duration>0&&audio.duration-audio.currentTime<=CROSSFADE)advance();});
-    audio.addEventListener("ended",()=>{if(audio===active&&!fade&&!switching)advance();});
+    audio.addEventListener("timeupdate",()=>{if(audio===active&&!switching)applyGain(audio);});
+    audio.addEventListener("ended",()=>{if(audio===active&&!switching)scheduleNext();});
     audio.addEventListener("error",()=>{if(audio===active&&!fade&&!switching){setTimeout(()=>{if(audio===active)advance();},500);}});
     return audio;
+  }
+  function applyGain(audio){
+    if(!audio)return;
+    const t=audio.currentTime||0;
+    const remaining=Number.isFinite(audio.duration)?Math.max(0,audio.duration-t):Infinity;
+    audio.volume=clamp(gain()*Math.min(1,t/FADE_IN,remaining/FADE_OUT));
+  }
+  function scheduleNext(){
+    cancelGap();
+    if(document.hidden||state.paused)return;
+    gapTimer=setTimeout(()=>{gapTimer=null;advance();},GAP);
   }
   function stopFade(){
     if(fade){
@@ -41,7 +53,7 @@ export function createMusicEngine(){
       fade=null;
     }
     if(incoming){incoming.pause();incoming=null;}
-    if(active)active.volume=gain();
+    if(active)applyGain(active);
   }
   function nextId(){
     if(state.mode==="repeat")return state.selected;
@@ -51,13 +63,14 @@ export function createMusicEngine(){
   }
   async function switchTo(id,{crossfade=true,record=true}={}){
     if(!TRACKS.some(t=>t.id===id))return;
+    cancelGap();
     const token=++iteration;
     switching=true;
     stopFade();
     const old=active;
     const audio=makePlayer(id);
-    const transitioning=!!old&&crossfade&&started&&!state.paused;
-    if(!transitioning){if(old)old.pause();active=audio;audio.volume=gain();}
+    const transitioning=false;
+    if(!transitioning){if(old)old.pause();active=audio;applyGain(audio);}
     else {incoming=audio;}
     state.selected=id;
     if(record){history=history.slice(0,index+1);history.push(id);index=history.length-1;}
@@ -66,14 +79,14 @@ export function createMusicEngine(){
     try{await audio.play();}catch{if(token===iteration){switching=false;stopFade();state.paused=true;active?.pause();persist();emit();}return;}
     if(token!==iteration){audio.pause();return;}
     switching=false;
-    if(!transitioning){audio.volume=gain();return;}
+    if(!transitioning){applyGain(audio);return;}
     const start=performance.now();
     const step=now=>{
       if(!fade||fade.token!==token)return;
-      const p=Math.min(1,(now-start)/(CROSSFADE*1000));
+      const p=Math.min(1,(now-start)/(FADE_IN*1000));
       audio.volume=clamp(gain()*p);old.volume=clamp(gain()*(1-p));
       if(p<1)fade.frame=setTimeout(()=>step(performance.now()),40);
-      else {old.pause();old.removeAttribute("src");old.load();active=audio;incoming=null;fade=null;audio.volume=gain();emit();}
+      else {old.pause();old.removeAttribute("src");old.load();active=audio;incoming=null;fade=null;applyGain(audio);emit();}
     };
     fade={token,frame:setTimeout(()=>step(performance.now()),40)};
   }
@@ -94,16 +107,16 @@ export function createMusicEngine(){
     unlocking=true;
     try{
       if(!active){active=makePlayer(state.selected);history=[state.selected];index=0;}
-      active.volume=gain();
+      applyGain(active);
       await active.play();
       started=true;if(document.hidden||state.paused)active?.pause();emit();
     }catch{/* Browser requires another deliberate gesture. */}
     finally{unlocking=false;}
   }
-  function unlock(){if(document.hidden||state.paused)return;if(started){if(active?.paused&&!switching){active.muted=false;active.play().catch(()=>{});}}else start();}
-  function pause(){++iteration;switching=false;state.paused=true;stopFade();active?.pause();persist();emit();}
-  function play(){state.paused=false;if(active&&!document.hidden)active.muted=false;persist();if(!document.hidden){if(started){active?.play().catch(()=>{});}else start();}emit();}
-  function setVolume(value){state.volume=clamp(value);if(active)active.volume=gain();if(incoming)incoming.volume=gain();persist();emit();}
+  function unlock(){if(document.hidden||state.paused)return;if(started){if(active?.ended){if(gapTimer===null)scheduleNext();return;}if(active?.paused&&!switching){active.muted=false;active.play().catch(()=>{});}}else start();}
+  function pause(){cancelGap();++iteration;switching=false;state.paused=true;stopFade();active?.pause();persist();emit();}
+  function play(){state.paused=false;if(active&&!document.hidden)active.muted=false;persist();if(!document.hidden){if(started){if(active?.ended)scheduleNext();else active?.play().catch(()=>{});}else start();}emit();}
+  function setVolume(value){state.volume=clamp(value);if(active)applyGain(active);if(incoming)applyGain(incoming);persist();emit();}
   function setMuted(value){state.muted=!!value;setVolume(state.volume);}
   function setMode(mode){if(!["shuffle","sequential","repeat"].includes(mode))return;state.mode=mode;queue=[];persist();emit();}
   function select(id){queue=[];heavenlyPlays=0;switchTo(id);}
@@ -112,14 +125,15 @@ export function createMusicEngine(){
   function getState(){return {...state,started,track:TRACKS.find(t=>t.id===state.selected),tracks:TRACKS};}
   function syncVisibility(){
     if(document.hidden){
+      cancelGap();
       for(const player of [active,incoming])if(player){player.muted=true;player.pause();}
       ++iteration;switching=false;
       // Keep the selected incoming track if a transition was underway.
       if(incoming&&!fade){active?.pause();active=incoming;incoming=null;}
       stopFade();active?.pause();
     }else if(!state.paused){
-      if(active){active.muted=false;active.volume=gain();}
-      if(started)active?.play().catch(()=>{});else start();
+      if(active){active.muted=false;applyGain(active);}
+      if(started){if(active?.ended)scheduleNext();else active?.play().catch(()=>{});}else start();
     }
   }
   document.addEventListener("visibilitychange",syncVisibility,true);
