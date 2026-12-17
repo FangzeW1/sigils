@@ -20,7 +20,7 @@
     if(page)inform(page);
   },true);
   function gesture(){
-    if(inShell())window.parent.postMessage({type:"sigils:gesture"},location.origin);
+    if(inShell())window.parent.sigilsMusic.unlock();
   }
   document.addEventListener("pointerdown",gesture,{passive:true});
   document.addEventListener("keydown",gesture);
