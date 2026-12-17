@@ -18,7 +18,7 @@ export function createMusicEngine(){
   state.mode=["shuffle","sequential","repeat"].includes(state.mode)?state.mode:"shuffle";
   state.selected=TRACKS.some(t=>t.id===state.selected)?state.selected:DEFAULTS.selected;
   state.muted=!!state.muted;state.paused=!!state.paused;
-  let queue=[],history=[],index=-1,active=null,incoming=null,fade=null,started=false,unlocking=false,iteration=0;
+  let queue=[],history=[],index=-1,active=null,incoming=null,fade=null,started=false,unlocking=false,iteration=0,heavenlyPlays=0;
   const listeners=new Set();
   const emit=()=>{const snapshot=getState();listeners.forEach(fn=>fn(snapshot));};
   const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify({volume:state.volume,muted:state.muted,mode:state.mode,paused:state.paused,selected:state.selected}));}catch{}};
@@ -69,6 +69,13 @@ export function createMusicEngine(){
     fade={token,frame:requestAnimationFrame(step)};
   }
   function advance(){
+    // Heavenly Loop is a short recording; give it three plays per selection.
+    if(state.selected==="heavenly-loop"&&state.mode!=="repeat"&&heavenlyPlays<2){
+      heavenlyPlays++;
+      switchTo("heavenly-loop",{record:false});
+      return;
+    }
+    heavenlyPlays=0;
     if(state.mode==="repeat")switchTo(state.selected);
     else switchTo(nextId());
   }
@@ -89,8 +96,8 @@ export function createMusicEngine(){
   function setVolume(value){state.volume=clamp(value);if(active)active.volume=gain();if(incoming)incoming.volume=gain();persist();emit();}
   function setMuted(value){state.muted=!!value;setVolume(state.volume);}
   function setMode(mode){if(!["shuffle","sequential","repeat"].includes(mode))return;state.mode=mode;queue=[];persist();emit();}
-  function select(id){queue=[];switchTo(id);}
-  function next(){advance();}
+  function select(id){queue=[];heavenlyPlays=0;switchTo(id);}
+  function next(){heavenlyPlays=0;if(state.mode==="repeat")switchTo(state.selected);else switchTo(nextId());}
   function previous(){if(index>0){const id=history[index-1];index--;switchTo(id,{record:false});}}
   function getState(){return {...state,started,track:TRACKS.find(t=>t.id===state.selected),tracks:TRACKS};}
   document.addEventListener("pointerdown",unlock,{passive:true});
