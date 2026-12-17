@@ -1,8 +1,8 @@
 import { emblems } from "./catalog.js?v=polish-1";
 import { paint } from "./emblem-art.js?v=polish-1";
-import { createCollection } from "./collection-store.js?v=ritual-1";
+import { createCollection } from "./collection-store.js?v=economy-2";
 import { installUnlockShortcut } from "./testing-shortcut.js?v=polish-1";
-import { FAMILIES, AFFINITIES, familyOf, allies, POWER, REWARDS, EDGES, scoreRitual } from "./ritual-engine.js";
+import { FAMILIES, AFFINITIES, familyOf, allies, POWER, REWARDS, EDGES, scoreRitual } from "./ritual-engine.js?v=8";
 
 const $=id=>document.getElementById(id);
 const collection=createCollection(emblems);
@@ -62,6 +62,7 @@ function sync(){
   const fresh=collection.ritual;
   if(!fresh||fresh.id!==run?.id){selected=null;run=fresh;if(run)buildOffer();}
   else run=fresh;
+  if(!run&&collection.ids().size>=8){start();return;}
   render();
 }
 function render(){
@@ -70,9 +71,7 @@ function render(){
   $("intro").hidden=!!run;$("play").hidden=!run;
   if(!run){
     const count=collection.ids().size;
-    $("intro-title").textContent=count>=7?"The circle awaits":"Discover more emblems";
-    $("intro-text").textContent=count>=7?"Arrange seven emblems from a random selection of your collection. Connect related families and fulfill the ritual objective to earn essence. Your emblems are never consumed.":"Rituals unlock when you discover seven emblems. You have "+count+" of 7.";
-    $("start").hidden=count<7;$("draw-link").hidden=count>=7;return;
+    $("intro-text").textContent="Discover 8 emblems to unlock rituals ("+count+"/8).";return;
   }
   const score=scoreRitual(emblems,run);
   if(run.finished||!run.offer.includes(selected))selected=null;
@@ -191,7 +190,7 @@ $("thresholds").replaceChildren(...[...REWARDS].reverse().filter(t=>t.min>0).map
   const dot=document.createElement("i"),label=document.createElement("span");label.textContent=t.essence;marker.append(dot,label);return marker;
 }));
 function start(){run=collection.startRitual();selected=null;if(run)buildOffer();render();}
-$("start").addEventListener("click",start);$("again").addEventListener("click",start);
+$("again").addEventListener("click",start);
 $("clear").addEventListener("click",()=>{if(!run)return;selected=null;run=collection.arrangeRitual(run.id,Array(7).fill(null))||collection.ritual;render();});
 $("complete").addEventListener("click",()=>{if(!run)return;collection.completeRitual(run.id);sync();});
 window.addEventListener("keydown",event=>{if(event.key==="Escape"&&selected&&!$("affinity-dialog").open){selected=null;render();}});
