@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#10151b">
 <title>Rituals · Sigils</title>
 <link rel="stylesheet" href="sigils.css?v=ritual-1">
-<link rel="stylesheet" href="rituals.css?v=1">
-<script type="module" src="rituals.js?v=1"></script>
+<link rel="stylesheet" href="rituals.css?v=2">
+<script type="module" src="rituals.js?v=2"></script>
 </head>
 <body class="ritual-page">
 <header class="topbar">
@@ -16,7 +16,7 @@
 <nav class="topbar-links" aria-label="Game navigation"><span class="essence-balance"><span class="essence-gem" aria-hidden="true">✧</span> <strong id="balance">0</strong> essence</span><a class="collection-link" href="collection.html">✦ Collection</a></nav>
 </header>
 <main class="ritual-main">
-<section class="heading ritual-heading"><div class="celestial-line" aria-hidden="true"><i></i><span>✦</span><i></i></div><h1>Rituals</h1><p>Form connections between your collected emblems.</p></section>
+<section class="heading ritual-heading"><div class="celestial-line" aria-hidden="true"><i></i><span>✦</span><i></i></div><h1>Rituals</h1><p>Arrange your emblems, build resonance, and earn essence.</p></section>
 <section id="intro" class="ritual-intro" hidden>
 <div class="empty-medallion" aria-hidden="true"><span>✧</span></div>
 <h2 id="intro-title">The circle awaits</h2>
@@ -25,28 +25,52 @@
 <section id="play" hidden>
 <div class="ritual-layout">
 <aside class="ritual-panel ritual-guide">
-<h2>Ritual objective</h2><p id="goal-text"></p><div id="goal-progress" class="goal-progress"></div>
-<div class="ritual-rule"></div><h2>Connections</h2>
-<p><span class="line-key same"></span> Same family <b>+3 ring / +2 focus</b></p>
-<p><span class="line-key related"></span> Related families <b>+2 ring / +1 focus</b></p>
-<details><summary>Family affinities</summary><div id="families"></div></details>
-<p class="ritual-small">Rarer emblems contribute more power. Select an emblem below, then a socket. Select a filled socket to move or swap its emblem; tap it again to return it.</p>
+<div class="objective-head"><h2>Ritual objective</h2><span class="objective-bonus">+6 pts</span></div>
+<p id="goal-text"></p>
+<div id="goal-progress" class="goal-progress"></div>
+<div id="goal-track" class="goal-track" aria-hidden="true"></div>
+<div class="ritual-rule"></div>
+<h2>Connections</h2>
+<div class="connection-rules">
+<div class="connection-rule"><span class="line-key same"></span><div><strong>Same family</strong><small>Ring +3 · Focus +2</small></div></div>
+<div class="connection-rule"><span class="line-key related"></span><div><strong>Related families</strong><small>Ring +2 · Focus +1</small></div></div>
+</div>
+<div id="active-family" class="active-family" hidden></div>
+<button type="button" class="ritual-reference" id="affinity-open">How to play &amp; families <span aria-hidden="true">↗</span></button>
 </aside>
 <div class="ritual-circle-wrap">
+<div class="board-heading"><span id="board-count">0 / 7 placed</span><span class="board-heading-right" id="board-resonance">0 resonance</span></div>
 <div id="board" class="ritual-circle" aria-label="Ritual board"><svg class="ritual-lines" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="191" class="outer-ring"/><circle cx="200" cy="200" r="184" class="inner-ring"/><circle cx="200" cy="200" r="148" class="guide-ring"/><g id="links"></g></svg><div id="sockets"></div></div>
 <div id="board-status" class="ritual-status" role="status"></div>
+<p class="board-help" id="board-help">Select an emblem below, then choose a socket.</p>
 </div>
 <aside class="ritual-panel ritual-score">
 <h2>Resonance</h2><div class="score-value" id="total">0</div><div class="score-tier" id="tier">Unresolved</div>
+<div class="milestone-label">Essence milestones</div><div class="reward-track" aria-label="Reward milestones"><div class="reward-track-fill" id="reward-fill"></div><div id="thresholds" class="reward-milestones"></div></div>
+<p class="next-reward" id="next-reward"></p>
 <dl><div><dt>Emblem power</dt><dd id="power">0</dd></div><div><dt>Ring connections</dt><dd id="ring">0</dd></div><div><dt>Focus connections</dt><dd id="focus">0</dd></div><div><dt>Objective bonus</dt><dd id="bonus">0</dd></div></dl>
-<div class="ritual-reward"><span>Essence reward</span><strong id="reward">✧ 0</strong></div>
+<div class="ritual-reward"><span id="reward-label">Projected essence</span><strong id="reward">✧ 0</strong></div>
 <button class="ritual-primary" id="complete" disabled>Complete ritual</button><button class="ritual-secondary" id="clear">Clear board</button><button class="ritual-primary" id="again" hidden>Next ritual</button>
-<details><summary>Reward thresholds</summary><div id="thresholds"></div></details>
+
 </aside>
-</div>
 <section class="ritual-rack"><div class="rack-head"><h2>Available emblems</h2><span id="rack-status"></span></div><div id="offer" class="ritual-offer"></div></section>
+</div>
 </section>
 <p id="storage-warning" class="storage-warning" hidden>Progress cannot be saved in this browser.</p>
 </main>
+<dialog class="ritual-dialog" id="affinity-dialog" aria-labelledby="affinity-title">
+<div class="dialog-heading"><h2 id="affinity-title">Family affinities</h2><button type="button" class="ritual-dialog-close" id="affinity-close" aria-label="Close family guide">×</button></div>
+<p>Each family resonates with its two neighbors in the circle. Emblems of the same family form stronger connections.</p>
+<div class="affinity-wheel" id="families" aria-label="Family affinity circle"></div>
+<div class="affinity-caption" id="family-caption" aria-live="polite">Select a family to highlight its affinities.</div>
+<div class="dialog-rule"></div>
+<h3>Playing a ritual</h3>
+<ol class="ritual-steps">
+<li>Choose an emblem from your hand, then place it in any socket.</li>
+<li>Connect neighboring emblems to earn resonance. Rarer emblems add more power.</li>
+<li>Move or swap placed emblems by selecting them and choosing another socket. Select the same socket again to return the emblem.</li>
+<li>Fill all seven sockets and complete the ritual to claim the essence shown. The objective adds six bonus points.</li>
+</ol>
+</dialog>
 </body>
 </html>

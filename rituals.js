@@ -2,7 +2,7 @@ import { emblems } from "./catalog.js?v=polish-1";
 import { paint } from "./emblem-art.js?v=polish-1";
 import { createCollection } from "./collection-store.js?v=ritual-1";
 import { installUnlockShortcut } from "./testing-shortcut.js?v=polish-1";
-import { FAMILIES, familyOf, allies, POWER, REWARDS, EDGES, scoreRitual } from "./ritual-engine.js";
+import { FAMILIES, AFFINITIES, familyOf, allies, POWER, REWARDS, EDGES, scoreRitual } from "./ritual-engine.js";
 
 const $=id=>document.getElementById(id);
 const collection=createCollection(emblems);
@@ -13,6 +13,9 @@ const points=[[200,200],...Array.from({length:6},(_,i)=>[200+132*Math.sin(i*Math
 const sockets=points.map(([x,y],i)=>{
   const b=document.createElement("button");b.type="button";b.className="ritual-socket"+(!i?" is-focus":"");
   b.style.left=x/4+"%";b.style.top=y/4+"%";b.addEventListener("click",()=>place(i));$("sockets").append(b);return b;
+});
+const previews=points.map(([x,y])=>{
+  const badge=document.createElement("span");badge.className="placement-preview";badge.hidden=true;badge.style.left=x/4+"%";badge.style.top=y/4+"%";badge.setAttribute("aria-hidden","true");$("sockets").append(badge);return badge;
 });
 const lines=EDGES.map(([a,b])=>{
   const l=document.createElementNS("http://www.w3.org/2000/svg","line");
@@ -33,8 +36,7 @@ function buildOffer(){
     cards.set(id,b);$("offer").append(b);
   }
 }
-function place(i){
-  if(!run||run.finished)return;
+function proposedBoard(i){
   const board=[...run.board];
   if(selected){
     const source=board.indexOf(selected);
@@ -43,9 +45,14 @@ function place(i){
       if(source>=0)board[source]=board[i];
       board[i]=selected;
     }
-    selected=null;
-  } else if(board[i]){selected=board[i];render();return;}
-  else return;
+  }
+  return board;
+}
+function place(i){
+  if(!run||run.finished)return;
+  if(!selected){if(run.board[i]){selected=run.board[i];render();}return;}
+  const board=proposedBoard(i);
+  selected=null;
   run=collection.arrangeRitual(run.id,board)||collection.ritual;
   render();
 }
@@ -74,6 +81,15 @@ function render(){
     b.classList.toggle("filled",!!e);b.classList.toggle("available",!run.finished&&!!selected);b.classList.toggle("selected",!!id&&id===selected);
     b.disabled=run.finished;b.setAttribute("aria-label",(i===0?"Focus":"Socket "+i)+(e?", "+name(e)+", "+familyOf(e):", empty"));
     b.title=e?name(e)+" · "+familyOf(e):(i===0?"Focus":"Socket "+i);
+    const preview=previews[i],show=!!selected&&!run.finished&&id!==selected;
+    preview.hidden=!show;
+    if(show){
+      const delta=scoreRitual(emblems,{...run,board:proposedBoard(i)}).total-score.total;
+      const change=(delta>0?"+":"")+delta;
+      preview.textContent=change;
+      preview.dataset.delta=delta>0?"positive":delta<0?"negative":"neutral";
+      b.setAttribute("aria-label",b.getAttribute("aria-label")+", "+change+" resonance if placed here");
+    }
   });
   lines.forEach((l,i)=>{const value=score.links[i];l.setAttribute("class",value===0?"":value===(i<6?3:2)?"same":"related");});
   for(const [id,b] of cards){
@@ -82,26 +98,73 @@ function render(){
   }
   const {kind,target}=run.goal;
   $("goal-text").textContent=kind==="variety"?"Place emblems from "+target+" different families.":kind==="focus"?"Connect the focus emblem to "+target+" surrounding emblems.":"Create "+target+" resonant connections on the outer ring.";
-  $("goal-progress").textContent=Math.min(score.count,target)+" / "+target+(score.goalMet?" · Fulfilled (+6)":" · +6 points");
+  $("goal-progress").textContent=Math.min(score.count,target)+" / "+target+(score.goalMet?" · Fulfilled":" · In progress");
   $("goal-progress").classList.toggle("met",score.goalMet);
+  $("goal-track").replaceChildren(...Array.from({length:target},(_,i)=>{
+    const segment=document.createElement("span");segment.classList.toggle("filled",i<score.count);return segment;
+  }));
   for(const id of ["total","power","ring","focus","bonus"])$(id).textContent=score[id];
   $("tier").textContent=score.label;
+  $("reward-label").textContent=run.finished?"Essence earned":"Projected essence";
+  $("reward-fill").style.width=Math.min(100,score.total/REWARDS[0].min*100)+"%";
+  for(const marker of $("thresholds").children)marker.classList.toggle("reached",score.total>=Number(marker.dataset.min));
+  const next=[...REWARDS].reverse().find(t=>t.min>score.total);
+  $("next-reward").textContent=run.finished?"Ritual complete":next?(next.min-score.total)+" pts to "+next.label:"Maximum reward reached";
   $("reward").textContent="✧ "+score.essence;
   $("complete").disabled=!score.complete||run.finished;$("complete").hidden=run.finished;
   $("clear").hidden=run.finished;$("clear").disabled=!filled&&!selected;
   $("again").hidden=!run.finished;
-  $("rack-status").textContent=filled+" / 7 placed";
-  $("board-status").textContent=run.finished?"Ritual complete · +"+score.essence+" essence earned":selected?"Selected: "+name(catalog.get(selected))+(run.board.includes(selected)?" — move, swap, or tap again to return":" — choose a socket"):filled===7?"All sockets filled. Rearrange or complete your ritual.":"Choose an available emblem to place.";
+  $("board-count").textContent=filled+" / 7 placed";
+  $("board-resonance").textContent=score.total+" resonance";
+  $("rack-status").textContent=selected?name(catalog.get(selected))+" · "+familyOf(catalog.get(selected)):run.finished?"Ritual complete":"Choose an emblem";
+  $("board-status").textContent=run.finished?"Ritual complete · +"+score.essence+" essence earned":selected?name(catalog.get(selected))+" selected":filled===7?"Ready to complete":"Place seven emblems";
+  $("board-help").textContent=run.finished?"Your emblems remain in your collection.":selected?(run.board.includes(selected)?"Choose another socket to move or swap; select the same one to return.":"Choose a socket. Numbers show the predicted score change."):filled===7?"Rearrange for more resonance or complete the ritual.":"Select an emblem below, then choose a socket.";
+  const active=$("active-family");
+  active.hidden=!selected;
+  if(selected){
+    const family=familyOf(catalog.get(selected));
+    const label=document.createElement("div");label.className="selected-family-label";label.textContent="Selected family";
+    const selectedChip=familyChip(family);selectedChip.classList.add("chosen");
+    const related=document.createElement("div");related.className="related-families";
+    for(const ally of allies(family))related.append(familyChip(ally));
+    const caption=document.createElement("div");caption.className="selected-family-label";caption.textContent="Resonates with";
+    active.replaceChildren(label,selectedChip,caption,related);
+  }
 }
-$("families").replaceChildren(...Object.entries(FAMILIES).map(([family,data])=>{
-  const p=document.createElement("p"),s=document.createElement("strong");s.style.color=data.color;s.textContent=family;p.append(s," · "+allies(family).join(", "));return p;
+function familyChip(family){
+  const chip=document.createElement("span");chip.className="family-chip";chip.style.setProperty("--family",FAMILIES[family].color);chip.textContent=family;return chip;
+}
+const wheel=$("families"),wheelNodes=new Map(),wheelLines=[];
+const familyPoints=AFFINITIES.map((_,i)=>[50+35*Math.sin(i*Math.PI*2/7),50-35*Math.cos(i*Math.PI*2/7)]);
+for(let i=0;i<AFFINITIES.length;i++){
+  const [x,y]=familyPoints[i],[xx,yy]=familyPoints[(i+1)%7];
+  const line=document.createElement("span");line.className="family-edge";line.style.left=x+"%";line.style.top=y+"%";line.style.width=Math.hypot(xx-x,yy-y)+"%";line.style.transform="rotate("+Math.atan2(yy-y,xx-x)+"rad)";
+  wheel.append(line);wheelLines.push(line);
+}
+for(const [i,family] of AFFINITIES.entries()){
+  const button=document.createElement("button");button.type="button";button.className="family-chip wheel-family";button.setAttribute("aria-pressed","false");button.style.setProperty("--family",FAMILIES[family].color);button.style.left=familyPoints[i][0]+"%";button.style.top=familyPoints[i][1]+"%";button.textContent=family;
+  button.addEventListener("click",()=>highlightFamily(family));wheel.append(button);wheelNodes.set(family,button);
+}
+function highlightFamily(family){
+  const related=family?allies(family):[];
+  for(const [f,button] of wheelNodes){button.classList.toggle("chosen",f===family);button.classList.toggle("affinity-muted",!!family&&f!==family&&!related.includes(f));button.setAttribute("aria-pressed",String(f===family));}
+  wheelLines.forEach((line,i)=>line.classList.toggle("highlighted",AFFINITIES[i]===family||AFFINITIES[(i+1)%7]===family));
+  const caption=$("family-caption");
+  if(!family){caption.textContent="Select a family to highlight its affinities.";return;}
+  caption.replaceChildren(familyChip(related[0])," ↔ ",familyChip(family)," ↔ ",familyChip(related[1]));
+}
+$("affinity-open").addEventListener("click",()=>{highlightFamily(selected?familyOf(catalog.get(selected)):null);$("affinity-dialog").showModal();});
+$("affinity-close").addEventListener("click",()=>$("affinity-dialog").close());
+$("affinity-dialog").addEventListener("click",event=>{if(event.target===$("affinity-dialog")){const rect=$("affinity-dialog").getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)$("affinity-dialog").close();}});
+$("thresholds").replaceChildren(...[...REWARDS].reverse().filter(t=>t.min>0).map(t=>{
+  const marker=document.createElement("span");marker.className="reward-marker";marker.dataset.min=t.min;marker.style.left=t.min/REWARDS[0].min*100+"%";marker.title=t.label+": "+t.min+" points / "+t.essence+" essence";marker.setAttribute("aria-label",marker.title);
+  const dot=document.createElement("i"),label=document.createElement("span");label.textContent=t.essence;marker.append(dot,label);return marker;
 }));
-$("thresholds").replaceChildren(...REWARDS.map(t=>{const p=document.createElement("p");p.textContent=t.min+" points · "+t.essence+" essence";return p;}));
 function start(){run=collection.startRitual();selected=null;if(run)buildOffer();render();}
 $("start").addEventListener("click",start);$("again").addEventListener("click",start);
 $("clear").addEventListener("click",()=>{if(!run)return;selected=null;run=collection.arrangeRitual(run.id,Array(7).fill(null))||collection.ritual;render();});
 $("complete").addEventListener("click",()=>{if(!run)return;collection.completeRitual(run.id);sync();});
-window.addEventListener("keydown",event=>{if(event.key==="Escape"&&selected){selected=null;render();}});
+window.addEventListener("keydown",event=>{if(event.key==="Escape"&&selected&&!$("affinity-dialog").open){selected=null;render();}});
 window.addEventListener("storage",sync);window.addEventListener("pageshow",sync);
 installUnlockShortcut(collection,emblems,sync);
 sync();
