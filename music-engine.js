@@ -18,6 +18,7 @@ export function createMusicEngine(){
   state.mode=["shuffle","sequential","repeat"].includes(state.mode)?state.mode:"shuffle";
   state.selected=TRACKS.some(t=>t.id===state.selected)?state.selected:DEFAULTS.selected;
   state.muted=!!state.muted;state.paused=!!state.paused;
+  let switching=false;
   let queue=[],history=[],index=-1,active=null,incoming=null,fade=null,started=false,unlocking=false,iteration=0,heavenlyPlays=0;
   const listeners=new Set();
   const emit=()=>{const snapshot=getState();listeners.forEach(fn=>fn(snapshot));};
@@ -26,14 +27,14 @@ export function createMusicEngine(){
   const src=id=>new URL("audio/"+id+".mp3",import.meta.url).href;
   function makePlayer(id){
     const audio=new Audio(src(id));audio.preload="auto";audio.volume=0;
-    audio.addEventListener("timeupdate",()=>{if(audio===active&&!fade&&Number.isFinite(audio.duration)&&audio.duration>0&&audio.duration-audio.currentTime<=CROSSFADE)advance();});
-    audio.addEventListener("ended",()=>{if(audio===active&&!fade)advance();});
-    audio.addEventListener("error",()=>{if(audio===active&&!fade){setTimeout(()=>{if(audio===active)advance();},500);}});
+    audio.addEventListener("timeupdate",()=>{if(audio===active&&!fade&&!switching&&Number.isFinite(audio.duration)&&audio.duration>0&&audio.duration-audio.currentTime<=CROSSFADE)advance();});
+    audio.addEventListener("ended",()=>{if(audio===active&&!fade&&!switching)advance();});
+    audio.addEventListener("error",()=>{if(audio===active&&!fade&&!switching){setTimeout(()=>{if(audio===active)advance();},500);}});
     return audio;
   }
   function stopFade(){
     if(fade){
-      cancelAnimationFrame(fade.frame);
+      clearTimeout(fade.frame);
       // During an interrupted crossfade, keep the incoming player as the
       // active one, rather than rewinding to a nearly finished old track.
       if(incoming){active?.pause();active=incoming;incoming=null;}
@@ -51,6 +52,7 @@ export function createMusicEngine(){
   async function switchTo(id,{crossfade=true,record=true}={}){
     if(!TRACKS.some(t=>t.id===id))return;
     const token=++iteration;
+    switching=true;
     stopFade();
     const old=active;
     const audio=makePlayer(id);
@@ -60,19 +62,20 @@ export function createMusicEngine(){
     state.selected=id;
     if(record){history=history.slice(0,index+1);history.push(id);index=history.length-1;}
     persist();emit();
-    if(!started||state.paused)return;
-    try{await audio.play();}catch{if(token===iteration){state.paused=true;persist();emit();}return;}
+    if(!started||state.paused){switching=false;return;}
+    try{await audio.play();}catch{if(token===iteration){switching=false;stopFade();state.paused=true;active?.pause();persist();emit();}return;}
     if(token!==iteration){audio.pause();return;}
+    switching=false;
     if(!transitioning){audio.volume=gain();return;}
     const start=performance.now();
     const step=now=>{
       if(!fade||fade.token!==token)return;
       const p=Math.min(1,(now-start)/(CROSSFADE*1000));
       audio.volume=clamp(gain()*p);old.volume=clamp(gain()*(1-p));
-      if(p<1)fade.frame=requestAnimationFrame(step);
+      if(p<1)fade.frame=setTimeout(()=>step(performance.now()),40);
       else {old.pause();old.removeAttribute("src");old.load();active=audio;incoming=null;fade=null;audio.volume=gain();emit();}
     };
-    fade={token,frame:requestAnimationFrame(step)};
+    fade={token,frame:setTimeout(()=>step(performance.now()),40)};
   }
   function advance(){
     // Heavenly Loop is a short recording; give it three plays per selection.
@@ -97,7 +100,7 @@ export function createMusicEngine(){
     finally{unlocking=false;}
   }
   function unlock(){start();}
-  function pause(){state.paused=true;stopFade();active?.pause();persist();emit();}
+  function pause(){++iteration;switching=false;state.paused=true;stopFade();active?.pause();persist();emit();}
   function play(){state.paused=false;persist();if(started){active?.play().catch(()=>{});}else start();emit();}
   function setVolume(value){state.volume=clamp(value);if(active)active.volume=gain();if(incoming)incoming.volume=gain();persist();emit();}
   function setMuted(value){state.muted=!!value;setVolume(state.volume);}
@@ -112,5 +115,5 @@ export function createMusicEngine(){
   window.addEventListener("message",event=>{
     if(event.origin===location.origin&&event.data?.type==="sigils:gesture")unlock();
   });
-  return {getState,subscribe(fn){listeners.add(fn);fn(getState());return()=>listeners.delete(fn);},play,pause,next,previous,select,setVolume,setMuted,setMode};
+  return {unlock,getState,subscribe(fn){listeners.add(fn);fn(getState());return()=>listeners.delete(fn);},play,pause,next,previous,select,setVolume,setMuted,setMode};
 }
