@@ -7,14 +7,14 @@ function init(){
  const portfolio=bar.querySelector('a[href*="portfolio-research"]');
  if(portfolio)portfolio.remove();
  const nav=bar.querySelector(".topbar-links");
- if(nav)nav.append(button);else bar.append(button);
+ bar.prepend(button);
  if(location.pathname.endsWith("collection.html")){
    bar.querySelectorAll("a").forEach(a=>a.remove());
    const back=document.createElement("a");back.className="collection-link";back.textContent="Return";
    let from="index.html";try{const saved=sessionStorage.getItem("sigils-collection-from");if(saved==="rituals.html")from=saved;}catch{}
-   back.href=from;bar.insertBefore(back,button);bar.style.justifyContent="flex-end";bar.style.gap="8px";
+   back.href=from;bar.append(back);bar.style.justifyContent="space-between";bar.style.gap="8px";
  }else{
-   bar.style.justifyContent="flex-end";
+   bar.style.justifyContent="space-between";
    const link=bar.querySelector('a[href="collection.html"]');
    link?.addEventListener("click",()=>{try{sessionStorage.setItem("sigils-collection-from",location.pathname.endsWith("rituals.html")?"rituals.html":"index.html");}catch{}});
  }
