@@ -28,4 +28,5 @@ window.addEventListener("popstate",()=>{
 });
 const startIndicator=document.getElementById("music-start");
 music.subscribe(s=>{startIndicator.hidden=s.started||s.paused;});
+frame.addEventListener("load",()=>{try{if(frame.contentDocument.querySelector(".sig-settings-button"))startIndicator.style.display="none";}catch{}});
 startIndicator.addEventListener("click",()=>music.play());
