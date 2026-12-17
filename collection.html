@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#10151b">
+  <title>Collection · Sigils</title>
+  <link rel="stylesheet" href="sigils.css?v=nameless-1">
+  <script type="module" src="collection.js?v=nameless-1"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="back"><span aria-hidden="true">←</span> Return to Sigils</a>
+    <span class="wordmark" aria-hidden="true"><span class="tiny-star">✦</span> SIGILS</span>
+  </header>
+  <main class="collection-page">
+    <section class="chamber" aria-labelledby="title">
+      <div class="heading collection-heading">
+        <div class="celestial-line" aria-hidden="true"><i></i><span>✦</span><i></i></div>
+        <h1 id="title">Collection</h1>
+        <p id="collection-summary" role="status"></p>
+        <progress id="collection-progress" value="0" max="1" aria-label="Emblems discovered"></progress>
+        <p id="collection-storage-notice" class="storage-warning" hidden>Collection progress is unavailable because browser storage could not be accessed.</p>
+      </div>
+      <div class="collection-toolbar" id="collection-toolbar" hidden>
+        <label class="collection-search">
+          <span class="sr-only">Search discovered emblems</span>
+          <input id="collection-search" type="search" placeholder="Search emblems">
+        </label>
+        <label class="collection-filter">
+          <span class="sr-only">Filter by rarity</span>
+          <select id="collection-rarity">
+            <option value="">All rarities</option>
+            <option value="Common">Common</option>
+            <option value="Uncommon">Uncommon</option>
+            <option value="Rare">Rare</option>
+            <option value="Epic">Epic</option>
+            <option value="Mythic">Mythic</option>
+            <option value="Transcendent">Transcendent</option>
+            <option value="Unclassified">Unclassified</option>
+          </select>
+        </label>
+      </div>
+      <div id="collection-empty" class="collection-empty" hidden>
+        <div class="empty-medallion" aria-hidden="true"><span>✧</span></div>
+        <h2>No emblems discovered yet</h2>
+        <p>Reveal emblems in Sigils to add them to your collection.</p>
+        <a class="collection-play" href="index.html">Draw emblems</a>
+      </div>
+      <p class="collection-no-results" id="collection-no-results" hidden>No matching emblems.</p>
+      <div class="collection-grid" id="collection-grid" aria-label="Discovered emblems"></div>
+      <nav class="collection-pagination" id="collection-pagination" aria-label="Collection pages" hidden>
+        <button type="button" id="collection-prev">Previous</button>
+        <span id="collection-page-number" aria-live="polite"></span>
+        <button type="button" id="collection-next">Next</button>
+      </nav>
+    </section>
+  </main>
+</body>
+</html>
