@@ -1,10 +1,10 @@
-import { makeRitual, scoreRitual, validBoard } from "./ritual-engine.js";
+import { makeRitual, scoreRitual, validBoard } from "./ritual-engine.js?v=8";
 import { drawDiscoveryEmblems } from "./draw.js";
 
 export const COLLECTION_KEY = "sigils-collection-v1"; // legacy ID array
 export const PROGRESS_KEY = "sigils-progress-v1";
 export const DISCOVERY_COST = 12;
-export const ESSENCE_REWARDS = Object.freeze({ Common:0, Uncommon:1, Rare:2, Epic:3, Mythic:5, Transcendent:10, Unclassified:10 });
+export const ESSENCE_REWARDS = Object.freeze({ Common:1, Uncommon:2, Rare:3, Epic:5, Mythic:8, Transcendent:12, Unclassified:12 });
 
 function browserStorage() {
   try { return globalThis.localStorage || null; } catch { return null; }
