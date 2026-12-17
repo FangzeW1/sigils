@@ -23,7 +23,7 @@ export function createMusicEngine(){
   const listeners=new Set();
   const emit=()=>{const snapshot=getState();listeners.forEach(fn=>fn(snapshot));};
   const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify({volume:state.volume,muted:state.muted,mode:state.mode,paused:state.paused,selected:state.selected}));}catch{}};
-  const gain=()=>state.muted?0:state.volume;
+  const gain=()=>state.muted||document.hidden?0:state.volume;
   const src=id=>new URL("audio/"+id+".mp3",import.meta.url).href;
   function makePlayer(id){
     const audio=new Audio(src(id));audio.preload="auto";audio.volume=0;
@@ -62,7 +62,7 @@ export function createMusicEngine(){
     state.selected=id;
     if(record){history=history.slice(0,index+1);history.push(id);index=history.length-1;}
     persist();emit();
-    if(!started||state.paused){switching=false;return;}
+    if(!started||state.paused||document.hidden){switching=false;return;}
     try{await audio.play();}catch{if(token===iteration){switching=false;stopFade();state.paused=true;active?.pause();persist();emit();}return;}
     if(token!==iteration){audio.pause();return;}
     switching=false;
@@ -78,6 +78,7 @@ export function createMusicEngine(){
     fade={token,frame:setTimeout(()=>step(performance.now()),40)};
   }
   function advance(){
+    if(document.hidden||state.paused)return;
     // Heavenly Loop is a short recording; give it three plays per selection.
     if(state.selected==="heavenly-loop"&&state.mode!=="repeat"&&heavenlyPlays<2){
       heavenlyPlays++;
@@ -89,19 +90,19 @@ export function createMusicEngine(){
     else switchTo(nextId());
   }
   async function start(){
-    if(started||unlocking||state.paused)return;
+    if(started||unlocking||state.paused||document.hidden)return;
     unlocking=true;
     try{
       if(!active){active=makePlayer(state.selected);history=[state.selected];index=0;}
       active.volume=gain();
       await active.play();
-      started=true;emit();
+      started=true;if(document.hidden||state.paused)active?.pause();emit();
     }catch{/* Browser requires another deliberate gesture. */}
     finally{unlocking=false;}
   }
   function unlock(){start();}
   function pause(){++iteration;switching=false;state.paused=true;stopFade();active?.pause();persist();emit();}
-  function play(){state.paused=false;persist();if(started){active?.play().catch(()=>{});}else start();emit();}
+  function play(){state.paused=false;persist();if(!document.hidden){if(started){active?.play().catch(()=>{});}else start();}emit();}
   function setVolume(value){state.volume=clamp(value);if(active)active.volume=gain();if(incoming)incoming.volume=gain();persist();emit();}
   function setMuted(value){state.muted=!!value;setVolume(state.volume);}
   function setMode(mode){if(!["shuffle","sequential","repeat"].includes(mode))return;state.mode=mode;queue=[];persist();emit();}
@@ -109,6 +110,17 @@ export function createMusicEngine(){
   function next(){heavenlyPlays=0;if(state.mode==="repeat")switchTo(state.selected);else switchTo(nextId());}
   function previous(){if(index>0){const id=history[index-1];index--;switchTo(id,{record:false});}}
   function getState(){return {...state,started,track:TRACKS.find(t=>t.id===state.selected),tracks:TRACKS};}
+  document.addEventListener("visibilitychange",()=>{
+    if(document.hidden){
+      ++iteration;switching=false;
+      // Keep the selected incoming track if a transition was underway.
+      if(incoming&&!fade){active?.pause();active=incoming;incoming=null;}
+      stopFade();active?.pause();
+    }else if(!state.paused){
+      if(active)active.volume=gain();
+      if(started)active?.play().catch(()=>{});else start();
+    }
+  });
   document.addEventListener("pointerdown",unlock,{passive:true});
   document.addEventListener("keydown",unlock);
   // Gestures in the same-origin chamber iframe also unlock the shell audio.
