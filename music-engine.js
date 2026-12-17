@@ -32,8 +32,14 @@ export function createMusicEngine(){
     return audio;
   }
   function stopFade(){
-    if(fade){cancelAnimationFrame(fade.frame);fade=null;}
-    if(incoming){incoming.pause();incoming.src="";incoming=null;}
+    if(fade){
+      cancelAnimationFrame(fade.frame);
+      // During an interrupted crossfade, keep the incoming player as the
+      // active one, rather than rewinding to a nearly finished old track.
+      if(incoming){active?.pause();active=incoming;incoming=null;}
+      fade=null;
+    }
+    if(incoming){incoming.pause();incoming=null;}
     if(active)active.volume=gain();
   }
   function nextId(){
@@ -102,5 +108,9 @@ export function createMusicEngine(){
   function getState(){return {...state,started,track:TRACKS.find(t=>t.id===state.selected),tracks:TRACKS};}
   document.addEventListener("pointerdown",unlock,{passive:true});
   document.addEventListener("keydown",unlock);
+  // Gestures in the same-origin chamber iframe also unlock the shell audio.
+  window.addEventListener("message",event=>{
+    if(event.origin===location.origin&&event.data?.type==="sigils:gesture")unlock();
+  });
   return {getState,subscribe(fn){listeners.add(fn);fn(getState());return()=>listeners.delete(fn);},play,pause,next,previous,select,setVolume,setMuted,setMode};
 }
