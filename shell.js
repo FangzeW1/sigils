@@ -11,7 +11,7 @@ const requested=new URL(location.href).searchParams.get("page");
 let current=supported.has(requested)?requested:"index.html";
 // Version the iframe documents as well as scripts: a hard refresh of the outer
 // shell alone may otherwise reuse cached chamber HTML.
-const build=new URL(import.meta.url).searchParams.get("v")||"16";
+const build=new URL(import.meta.url).searchParams.get("v")||"17";
 function chamberUrl(page){
   const url=new URL(page,location.href);
   url.searchParams.set("build",build);
