@@ -222,7 +222,7 @@ $("affinity-close").addEventListener("click",()=>$("affinity-dialog").close());
 $("affinity-dialog").addEventListener("click",event=>{if(event.target===$("affinity-dialog")){const rect=$("affinity-dialog").getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)$("affinity-dialog").close();}});
 $("thresholds").replaceChildren(...[...REWARDS].reverse().filter(t=>t.min>0).map(t=>{
   const marker=document.createElement("span");marker.className="reward-marker";marker.dataset.min=t.min;marker.style.left=t.min/REWARDS[0].min*100+"%";marker.title=t.label+": "+t.min+" points / "+t.essence+" essence";marker.setAttribute("aria-label",marker.title);
-  const dot=document.createElement("i"),label=document.createElement("span");label.textContent=t.essence;marker.append(dot,label);return marker;
+  const dot=document.createElement("i"),label=document.createElement("span");label.textContent="✧\u202f"+t.essence;marker.append(dot,label);return marker;
 }));
 function start(){$("board").classList.remove("ritual-restoring");run=collection.startRitual();selected=null;if(run)buildOffer();render();}
 $("again").addEventListener("click",start);
