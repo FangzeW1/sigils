@@ -69,6 +69,7 @@ export function paint(canvas, emblem) {
   ctx.lineCap="round"; ctx.lineJoin="round";
   for (const m of emblem.motif) {
     ctx.save();
+    if (m.alpha != null) ctx.globalAlpha *= m.alpha;
     if (m.r) { ctx.translate(100,100);ctx.rotate(m.r*Math.PI/180);ctx.translate(-100,-100); }
     const path = new Path2D(m.p);
     if (m.f != null) {ctx.fillStyle=emblem.colors[m.f];ctx.fill(path);}

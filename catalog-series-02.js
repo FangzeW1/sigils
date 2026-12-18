@@ -3657,8 +3657,8 @@ export const seriesTwo = [
     colors: ["#5e536e", "#c7b7d1", "#eadbc2"],
     description: "The hesitation that arises when certainty no longer feels secure.",
     motif: [
-      // The question floats above a slowly winding spiral of uncertainty.
-      {p:Array.from({length:321},(_,i)=>{const t=i/320,a=-Math.PI*.68+t*Math.PI*8,r=65-59*t;return (i?"L":"M")+(100+r*Math.cos(a)).toFixed(2)+" "+(100+r*Math.sin(a)).toFixed(2)}).join(" "),s:0,w:3.1},
+      // Mirrored, counter-winding spirals balance the uncertainty behind the question.
+      ...[-1,1].map(direction=>({p:Array.from({length:281},(_,i)=>{const t=i/280,a=-Math.PI*.68+t*Math.PI*7,r=65-55*t;return (i?"L":"M")+(100+direction*r*Math.cos(a)).toFixed(2)+" "+(100+r*Math.sin(a)).toFixed(2)}).join(" "),s:0,w:2.7,alpha:.52})),
       {p:"M73 80 C71 60 86 53 102 54 C121 54 133 66 133 80 C133 95 121 104 109 111 Q100 117 100 125",s:0,w:14},
       {p:"M73 80 C71 60 86 53 102 54 C121 54 133 66 133 80 C133 95 121 104 109 111 Q100 117 100 125",s:1,w:7},
       {p:"M100 136 A8 8 0 1 1 99.99 136Z",f:0},

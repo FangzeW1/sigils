@@ -1,5 +1,5 @@
-import { emblems } from "./catalog.js?v=170-7";
-import { paint } from "./emblem-art.js?v=ritual-1";
+import { emblems } from "./catalog.js?v=170-8";
+import { paint } from "./emblem-art.js?v=opacity-1";
 import { installUnlockShortcut } from "./testing-shortcut.js?v=ritual-1";
 import { createCollection, DISCOVERY_COST } from "./collection-store.js?v=economy-2";
 import { drawEmblems, validateCatalog } from "./draw.js";
