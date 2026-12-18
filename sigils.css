@@ -392,3 +392,7 @@ main { position: relative; padding: 28px 24px 60px; }
 
 .topbar-links { display:flex; gap:8px; align-items:center; }
 @media(max-width:420px){.topbar-links{gap:5px}.topbar-links .collection-link{padding:7px 8px;font-size:.76rem}.topbar-links .collection-link>span:first-child{display:none}}
+
+.collection-slot{cursor:default;pointer-events:none}
+.collection-slot-ring{display:block;width:86%;aspect-ratio:1;border:1px solid #424a52;border-radius:50%;box-shadow:inset 0 0 0 5px #171e25,inset 0 0 0 6px #303941;background:radial-gradient(circle,#222a31 0%,#171e25 75%);opacity:.72;box-sizing:border-box}
+.collection-slot.reserved .collection-slot-ring{opacity:.32;border-style:dashed;box-shadow:none;background:none}
