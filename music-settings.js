@@ -59,9 +59,9 @@ function init(){
 `;document.head.append(style);
  const dialog=document.createElement("dialog");dialog.className="sig-settings-dialog";dialog.setAttribute("aria-labelledby","ss-title");
  dialog.innerHTML=`<div class="ss-row ss-head"><h2 id="ss-title">Settings</h2><button type="button" data-close aria-label="Close settings">✕</button></div>
- <div class="ss-tabs" aria-label="Settings categories"><button type="button" data-category="gameplay" aria-pressed="false">Gameplay</button><button type="button" data-category="audio" aria-pressed="true">Audio</button></div>
- <div class="ss-content"><section data-panel="gameplay" hidden><div data-game-controls></div></section>
- <section data-panel="audio"><div data-track></div><small data-artist></small>
+ <div class="ss-tabs" aria-label="Settings categories"><button type="button" data-category="gameplay" aria-pressed="true">Gameplay</button><button type="button" data-category="audio" aria-pressed="false">Audio</button></div>
+ <div class="ss-content"><section data-panel="gameplay"><div data-game-controls></div></section>
+ <section data-panel="audio" hidden><div data-track></div><small data-artist></small>
  <div class="ss-row ss-controls"><button type="button" data-prev aria-label="Previous track">◀</button><button type="button" data-play>Play</button><button type="button" data-next aria-label="Next track">▶</button></div>
  <div class="ss-row ss-volume-row"><label for="ss-volume">Music</label><input id="ss-volume" type="range" min="0" max="100" step="1"><output for="ss-volume" data-volume="music"></output></div>
  <div class="ss-row ss-volume-row"><label for="ss-sound">Sound</label><input id="ss-sound" type="range" min="0" max="100" step="1"><output for="ss-sound" data-volume="sound"></output></div>
