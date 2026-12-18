@@ -3,6 +3,7 @@
 // changing the game UI or sampling algorithm. Coordinates use a 200 × 200 field.
 // Motif paths use the browser's Path2D syntax; f = fill palette index, s = stroke.
 import { seriesTwo } from "./catalog-series-02.js?v=polish-16";
+import { seriesThree } from "./catalog-series-03.js?v=160-1";
 
 export const emblems = [
   {
@@ -116,6 +117,7 @@ export const emblems = [
     ]
   },
   ...seriesTwo,
+  ...seriesThree,
   { id: "unclassified", name: "", rarity: "Unclassified", weight: 2,
     colors: ["#a9a3c6", "#b8d9cf", "#ead5b9"],
     description: "Every attempt to describe it describes something else.",
