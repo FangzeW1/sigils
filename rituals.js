@@ -11,6 +11,7 @@ refreshHeaderCount();window.addEventListener("storage",refreshHeaderCount);windo
 const catalog=new Map(emblems.map(e=>[e.id,e]));
 const name=e=>e.name||"Unclassified";
 let run=null,selected=null;
+let completing=false;
 let drag=null,suppressClickUntil=0;
 const points=[[200,200],...Array.from({length:6},(_,i)=>[200+132*Math.sin(i*Math.PI/3),200-132*Math.cos(i*Math.PI/3)])];
 const sockets=points.map(([x,y],i)=>{
@@ -107,7 +108,7 @@ function render(){
   if(run.finished||!run.offer.includes(selected)||run.board.includes(selected))selected=null;
   const filled=run.board.filter(Boolean).length;
   sockets.forEach((b,i)=>{
-    const id=run.finished?null:run.board[i],e=catalog.get(id);
+    const id=run.finished&&!completing?null:run.board[i],e=catalog.get(id);
     if(b.dataset.emblem!==(id||"")){b.replaceChildren(...(e?[art(e)]:[]));b.dataset.emblem=id||"";}
     b.classList.toggle("filled",!!e);b.classList.toggle("available",!run.finished&&!!selected&&!id);b.classList.toggle("selected",!!id&&id===selected);
     b.disabled=run.finished||!!id;b.setAttribute("aria-label",(i===0?"Focus":"Socket "+i)+(e?", "+name(e)+", "+familyOf(e):", empty"));
@@ -122,7 +123,7 @@ function render(){
       b.setAttribute("aria-label",b.getAttribute("aria-label")+", "+change+" resonance if placed here");
     }
   });
-  lines.forEach((l,i)=>{const value=run.finished?0:score.links[i];l.setAttribute("class",value===0?"":value===(i<6?3:2)?"same":"related");});
+  lines.forEach((l,i)=>{const value=run.finished&&!completing?0:score.links[i];l.setAttribute("class",value===0?"":value===(i<6?3:2)?"same":"related");});
   for(const [id,b] of cards){
     const used=run.board.includes(id);
     b.classList.toggle("used",used);b.classList.toggle("selected",selected===id);b.disabled=used||run.finished;b.setAttribute("aria-pressed",String(selected===id));
@@ -144,7 +145,7 @@ function render(){
   $("reward").textContent="✧ "+score.essence;
   $("complete").disabled=!score.complete||run.finished;$("complete").hidden=run.finished;
   $("clear").hidden=run.finished;$("clear").disabled=!filled&&!selected;
-  $("again").hidden=!run.finished;
+  $("again").hidden=!run.finished;$("again").disabled=completing;
 
   $("board-resonance").textContent=score.total+" resonance";
   $("rack-status").textContent=selected?name(catalog.get(selected))+" · "+familyOf(catalog.get(selected)):run.finished?"Ritual complete":"Choose an emblem";
@@ -222,7 +223,16 @@ $("thresholds").replaceChildren(...[...REWARDS].reverse().filter(t=>t.min>0).map
 function start(){run=collection.startRitual();selected=null;if(run)buildOffer();render();}
 $("again").addEventListener("click",start);
 $("clear").addEventListener("click",()=>{if(!run)return;selected=null;run=collection.arrangeRitual(run.id,Array(7).fill(null))||collection.ritual;render();});
-$("complete").addEventListener("click",()=>{if(!run)return;collection.completeRitual(run.id);sync();});
+$("complete").addEventListener("click",()=>{
+  if(!run||run.finished||completing)return;
+  completing=true;
+  collection.completeRitual(run.id);sync();
+  if(!run?.finished){completing=false;render();return;}
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){completing=false;render();return;}
+  const board=$("board");
+  board.classList.add("ritual-dissolving");
+  setTimeout(()=>{board.classList.remove("ritual-dissolving");completing=false;sync();},1500);
+});
 window.addEventListener("keydown",event=>{if(event.key==="Escape"&&selected&&!$("affinity-dialog").open){selected=null;render();}});
 window.addEventListener("storage",sync);window.addEventListener("pageshow",sync);
 installUnlockShortcut(collection,emblems,sync);
