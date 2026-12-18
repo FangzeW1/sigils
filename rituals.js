@@ -186,6 +186,7 @@ function scheduleRitualFit(){
     const available=document.documentElement.clientHeight-(layout.getBoundingClientRect().top+window.scrollY)-rack.getBoundingClientRect().height-gap-bottom-3;
     const height=Math.max(matchMedia("(max-height: 650px)").matches?275:286,Math.min(460,Math.floor(available)));
     layout.style.setProperty("--ritual-row",height+"px");
+    layout.toggleAttribute("data-tight-guide",height<390);
   });
 }
 window.addEventListener("resize",scheduleRitualFit);
