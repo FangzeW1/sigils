@@ -1,4 +1,4 @@
-import { emblems } from "./catalog.js?v=ritual-1";
+import { emblems } from "./catalog.js?v=album-1";
 import { paint } from "./emblem-art.js?v=ritual-1";
 import { installUnlockShortcut } from "./testing-shortcut.js?v=ritual-1";
 import { createCollection } from "./collection-store.js?v=economy-2";
@@ -85,20 +85,32 @@ function makeCollectionCard(emblem) {
   paint(canvas,emblem);
   return card;
 }
+function makeEmptySlot(reserved=false){
+  const slot=document.createElement("div");
+  slot.className="collection-emblem collection-slot"+(reserved?" reserved":"");
+  slot.setAttribute("aria-label",reserved?"Reserved slot":"Undiscovered emblem");
+  const medallion=document.createElement("span");medallion.className="medallion";
+  const ring=document.createElement("span");ring.className="collection-slot-ring";medallion.append(ring);slot.append(medallion);
+  return slot;
+}
 function render() {
   const seen=collection.ids();
   const discovered=emblems.filter(e=>seen.has(e.id));
   const query=search.value.trim().toLocaleLowerCase();
   const filtered=discovered.filter(e=>(e.name || "unnamed unclassified").toLocaleLowerCase().includes(query)&&(!rarity.value||e.rarity===rarity.value));
-  const pages=Math.max(1,Math.ceil(filtered.length/pageSize));
+  const filtering=!!query||!!rarity.value;
+  const pages=Math.max(1,Math.ceil((filtering?filtered.length:emblems.length)/pageSize));
   page=Math.min(Math.max(0,page),pages-1);
   summary.textContent=discovered.length+" of "+emblems.length+" emblems discovered";
   progress.max=emblems.length;progress.value=discovered.length;
   notice.hidden=collection.persistent;
-  toolbar.hidden=discovered.length===0;
-  empty.hidden=discovered.length!==0;
-  noResults.hidden=discovered.length===0||filtered.length!==0;
-  grid.replaceChildren(...filtered.slice(page*pageSize,(page+1)*pageSize).map(makeCollectionCard));
+  toolbar.hidden=false;
+  empty.hidden=true;
+  noResults.hidden=!filtering||filtered.length!==0;
+  const entries=(filtering?filtered:emblems).slice(page*pageSize,(page+1)*pageSize);
+  const cards=entries.map(e=>seen.has(e.id)?makeCollectionCard(e):makeEmptySlot());
+  if(!filtering)while(cards.length<pageSize)cards.push(makeEmptySlot(true));
+  grid.replaceChildren(...cards);
   pagination.hidden=pages<=1;
   previous.disabled=page===0;next.disabled=page>=pages-1;
   pageNumber.textContent="Page "+(page+1)+" of "+pages;
