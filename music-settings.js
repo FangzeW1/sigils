@@ -81,9 +81,33 @@ function init(){
    q("[data-game-controls]").innerHTML='<fieldset class="mode-switch"><legend>Draw mode</legend><div class="mode-options"><label><input type="radio" name="settings-draw-mode" value="flip"><span>Flip</span></label><label><input type="radio" name="settings-draw-mode" value="instant"><span>Instant</span></label></div></fieldset><button type="button" id="reset-progress">Reset progress</button>';
    let mode="flip";try{mode=localStorage.getItem("sigils-draw-mode")||"flip";}catch{}
    q("[data-game-controls]").querySelectorAll("input").forEach(input=>{input.checked=input.value===mode;input.onchange=()=>{try{localStorage.setItem("sigils-draw-mode",input.value);}catch{}};});
-   q("#reset-progress").onclick=async()=>{if(!confirm("Permanently erase all discovered emblems, essence, unfinished rituals and draws? This cannot be undone."))return;
-     const [{emblems},{createCollection}]=await Promise.all([import("./catalog.js?v=ritual-1"),import("./collection-store.js?v=economy-2")]);
-     createCollection(emblems).reset();location.reload();
+   const resetButton=q("#reset-progress");
+   const resetTemplate=document.createElement("template");
+   resetTemplate.innerHTML=`<dialog id="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-description">
+    <h2 id="reset-title">Are you sure?</h2>
+    <p id="reset-description">This permanently erases all your discovered emblems, essence, unfinished rituals, and unfinished draws on this browser. Your draw-mode preference will stay the same. This cannot be undone.</p>
+    <div class="reset-dialog-actions">
+      <button id="reset-cancel" type="button" autofocus>Cancel</button>
+      <button id="reset-confirm" type="button">Reset progress</button>
+    </div>
+  </dialog>`;
+   const resetDialog=resetTemplate.content.firstElementChild;
+   document.body.append(resetDialog);
+   const resetCancel=resetDialog.querySelector("#reset-cancel"),resetConfirm=resetDialog.querySelector("#reset-confirm");
+   const resetDescription=resetDialog.querySelector("#reset-description"),originalDescription=resetDescription.textContent;
+   resetButton.onclick=()=>{resetDescription.textContent=originalDescription;resetDialog.showModal();};
+   resetCancel.onclick=()=>resetDialog.close();
+   resetDialog.addEventListener("close",()=>resetButton.focus());
+   resetDialog.addEventListener("cancel",e=>{if(resetConfirm.disabled)e.preventDefault();});
+   resetConfirm.onclick=async()=>{
+     resetConfirm.disabled=resetCancel.disabled=true;
+     try{
+       const [{emblems},{createCollection}]=await Promise.all([import("./catalog.js?v=gold-3"),import("./collection-store.js?v=economy-4")]);
+       createCollection(emblems).reset();location.reload();
+     }catch{
+       resetDescription.textContent=originalDescription+" Reset failed. Please try again.";
+       resetConfirm.disabled=resetCancel.disabled=false;
+     }
    };
  }
  for(const tab of dialog.querySelectorAll("[data-category]"))tab.onclick=()=>{for(const t of dialog.querySelectorAll("[data-category]"))t.setAttribute("aria-pressed",String(t===tab));for(const p of dialog.querySelectorAll("[data-panel]"))p.hidden=p.dataset.panel!==tab.dataset.category;q(".ss-content").scrollTop=0;};
