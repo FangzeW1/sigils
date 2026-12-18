@@ -144,13 +144,13 @@ function render(){
   $("next-reward").textContent=run.finished?"Ritual complete":next?(next.min-score.total)+" pts to "+next.label:"Maximum reward reached";
   $("reward").textContent="✧ "+score.essence;
   $("complete").disabled=!score.complete||run.finished;$("complete").hidden=run.finished;
-  $("clear").hidden=run.finished;$("clear").disabled=!filled&&!selected;
+  
   $("again").hidden=!run.finished;$("again").disabled=completing;
 
   $("board-resonance").textContent=score.total+" resonance";
   $("rack-status").textContent=selected?name(catalog.get(selected))+" · "+familyOf(catalog.get(selected)):run.finished?"Ritual complete":"Choose an emblem";
   $("board-status").textContent=run.finished?"Ritual complete. +"+score.essence+" essence earned":selected?name(catalog.get(selected))+" selected":filled===7?"Ready to complete":"Place seven emblems";
-  $("board-help").textContent=run.finished?"Your emblems remain in your collection.":selected?"Choose an empty socket. Numbers show the predicted score change.":filled===7?"Complete the ritual, or clear the board to start over.":"Drag an emblem into a socket, or select it and click a socket.";
+  $("board-help").textContent=run.finished?"Your emblems remain in your collection.":selected?"Choose an empty socket. Numbers show the predicted score change.":filled===7?"Complete the ritual.":"Drag an emblem into a socket, or select it and click a socket.";
   const active=$("active-family");
   active.hidden=false;
   if(selected){
@@ -222,7 +222,6 @@ $("thresholds").replaceChildren(...[...REWARDS].reverse().filter(t=>t.min>0).map
 }));
 function start(){run=collection.startRitual();selected=null;if(run)buildOffer();render();}
 $("again").addEventListener("click",start);
-$("clear").addEventListener("click",()=>{if(!run)return;selected=null;run=collection.arrangeRitual(run.id,Array(7).fill(null))||collection.ritual;render();});
 $("complete").addEventListener("click",()=>{
   if(!run||run.finished||completing)return;
   completing=true;
@@ -231,7 +230,7 @@ $("complete").addEventListener("click",()=>{
   if(matchMedia("(prefers-reduced-motion: reduce)").matches){completing=false;render();return;}
   const board=$("board");
   board.classList.add("ritual-dissolving");
-  setTimeout(()=>{board.classList.remove("ritual-dissolving");completing=false;sync();},1500);
+  setTimeout(()=>{board.classList.remove("ritual-dissolving");completing=false;sync();},2300);
 });
 window.addEventListener("keydown",event=>{if(event.key==="Escape"&&selected&&!$("affinity-dialog").open){selected=null;render();}});
 window.addEventListener("storage",sync);window.addEventListener("pageshow",sync);
