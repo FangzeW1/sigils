@@ -234,3 +234,25 @@
 .ritual-drag-ghost{position:fixed;width:86px;height:86px;transform:translate(-50%,-50%);pointer-events:none;z-index:9999;filter:drop-shadow(0 5px 12px #0009);opacity:.94}
 .ritual-dragging .drag-source{opacity:.45}
 .ritual-socket.drag-target{outline:2px solid #e5c68b;outline-offset:3px;box-shadow:0 0 22px #d8b76b66}
+
+/* Mobile: prioritize the playable board and hand, with supporting details below. */
+@media(max-width:860px){
+ .ritual-layout{grid-template-areas:"guide" "board" "rack" "score";grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:14px;width:100%;max-width:520px;margin-inline:auto}
+ .ritual-main{padding-inline:14px;padding-bottom:28px}
+ .ritual-heading{padding-bottom:12px}.ritual-heading h1{font-size:2.6rem}.ritual-heading p{font-size:.82rem}
+ .ritual-guide,.ritual-score{height:auto;min-height:0;box-sizing:border-box;padding:14px}
+ .ritual-guide .ritual-rule,.ritual-guide .ritual-rule+h2,.ritual-guide .connection-rules{display:none}
+ .ritual-guide #goal-text{margin:6px 0;font-size:.85rem}.ritual-guide .goal-progress{font-size:.75rem}
+ .ritual-guide .ritual-reference{margin-top:10px;min-height:38px}
+ .ritual-circle-wrap{width:min(100%,340px);min-width:0}
+ .board-heading{justify-content:flex-end}.board-help{min-height:0;height:auto;font-size:.75rem}
+ .ritual-rack{padding-top:8px;min-width:0}.ritual-offer{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+ .ritual-card{min-width:0;padding:5px 2px}.ritual-card canvas{width:100%;height:auto}.ritual-card .card-name{overflow-wrap:anywhere;line-height:1.15;font-size:.72rem;min-height:2.3em;display:grid;place-items:center}
+ .ritual-card .card-family,.ritual-card .card-power{font-size:.63rem;line-height:1.2}
+ .ritual-score-actions{grid-template-rows:44px 44px}.ritual-score-actions button{font-size:.9rem}
+ .ritual-score-actions:has(#again:not([hidden])) #again{min-height:44px}
+ .ritual-score .score-value{font-size:2.6rem}
+ .ritual-page .chamber-arrow-prev{position:static;margin:0 14px;width:max-content;transform:none;min-height:36px;display:flex;align-items:center;gap:6px}
+ .ritual-page .chamber-arrow-prev .chamber-arrow-mark{width:28px;height:28px}
+}
+@media(max-width:360px){.ritual-offer{grid-template-columns:repeat(4,minmax(0,1fr))}.ritual-main{padding-inline:10px}}
