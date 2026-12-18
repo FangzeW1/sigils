@@ -97,9 +97,12 @@ function render() {
   const seen=collection.ids();
   const discovered=emblems.filter(e=>seen.has(e.id));
   const query=search.value.trim().toLocaleLowerCase();
-  const filtered=discovered.filter(e=>(e.name || "unnamed unclassified").toLocaleLowerCase().includes(query)&&(!rarity.value||e.rarity===rarity.value));
+  // Rarity browsing includes unseen entries, while name searches only reveal
+  // emblems the player has actually discovered.
+  const filtered=emblems.filter(e=>(!rarity.value||e.rarity===rarity.value)&&
+    (!query||(seen.has(e.id)&&(e.name||"unnamed unclassified").toLocaleLowerCase().includes(query))));
   const filtering=!!query||!!rarity.value;
-  const pages=Math.max(1,Math.ceil((filtering?filtered.length:emblems.length)/pageSize));
+  const pages=Math.max(1,Math.ceil(filtered.length/pageSize));
   page=Math.min(Math.max(0,page),pages-1);
   summary.textContent=discovered.length+" of "+emblems.length+" emblems discovered";
   progress.max=emblems.length;progress.value=discovered.length;
@@ -107,7 +110,7 @@ function render() {
   toolbar.hidden=false;
   empty.hidden=true;
   noResults.hidden=!filtering||filtered.length!==0;
-  const entries=(filtering?filtered:emblems).slice(page*pageSize,(page+1)*pageSize);
+  const entries=filtered.slice(page*pageSize,(page+1)*pageSize);
   const cards=entries.map(e=>seen.has(e.id)?makeCollectionCard(e):makeEmptySlot());
   if(!filtering)while(cards.length<pageSize)cards.push(makeEmptySlot(true));
   grid.replaceChildren(...cards);
