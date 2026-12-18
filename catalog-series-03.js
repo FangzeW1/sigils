@@ -183,10 +183,15 @@ export const seriesThree = [
     colors: ["#698fae", "#b4d1df", "#f3d7a0"],
     description: "An interaction that changes or seeks to change the motion or shape of what it acts upon.",
     motif: [
-      {p:"M59 132 L119 72 L108 61 L146 54 L139 92 L128 81 L68 141Z",f:2,s:1,w:3},
-      {p:"M68 132 L126 74 L138 62",s:0,w:2.5},
-      {p:"M63 132 A7 7 0 1 1 62.99 132Z",f:0,s:1,w:2.5},
-      {p:"M58 88 V54 H82 M58 69 H77",s:1,w:5}
+      // A faceted directional sigil, trailed by two curved pressure fronts.
+      {p:"M49 112 Q66 139 100 143 Q134 139 151 112",s:0,w:5},
+      {p:"M49 112 Q66 139 100 143 Q134 139 151 112",s:1,w:2.2},
+      {p:"M70 148 Q100 167 130 148",s:0,w:3},
+      {p:"M100 36 L139 91 L115 82 L115 112 L100 130 L85 112 V82 L61 91Z",f:0,s:1,w:2.8},
+      {p:"M100 36 L139 91 L115 82 L100 65 L85 82 L61 91Z",f:2,s:1,w:2},
+      {p:"M100 65 L115 82 V112 L100 130Z",f:1},
+      {p:"M100 65 V124",s:2,w:2.3},
+      {p:"M48 89 L56 98 M152 89 L144 98",s:2,w:3}
     ]
   },
   {
