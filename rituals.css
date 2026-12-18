@@ -256,3 +256,6 @@
  .ritual-page .chamber-arrow-prev .chamber-arrow-mark{width:28px;height:28px}
 }
 @media(max-width:360px){.ritual-offer{grid-template-columns:repeat(4,minmax(0,1fr))}.ritual-main{padding-inline:10px}}
+
+.ritual-socket.filled:disabled{cursor:default;opacity:1}
+.ritual-socket.filled:disabled canvas{opacity:1}
