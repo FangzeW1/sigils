@@ -336,10 +336,10 @@ main { position: relative; padding: 28px 24px 60px; }
 /* Fit the game itself within typical desktop and laptop viewports. */
 @media (min-width: 761px) {
   .sigils-game {
-    --game-card-height: clamp(260px, calc(100svh - 325px), 400px);
+    --game-card-height: clamp(260px, calc(100svh - 390px), 400px);
   }
   .sigils-game .topbar { padding-block: 14px; }
-  .sigils-game main { padding-block: 8px 24px; }
+  .sigils-game main { padding-block: 8px 8px; }
   .sigils-game .heading { padding: 3px 0 20px; }
   .sigils-game .celestial-line { margin-bottom: 4px; }
   .sigils-game .heading h1 { font-size: clamp(2.9rem,8.5svh,5rem); margin: 5px 0 10px; }
