@@ -220,7 +220,7 @@ $("thresholds").replaceChildren(...[...REWARDS].reverse().filter(t=>t.min>0).map
   const marker=document.createElement("span");marker.className="reward-marker";marker.dataset.min=t.min;marker.style.left=t.min/REWARDS[0].min*100+"%";marker.title=t.label+": "+t.min+" points / "+t.essence+" essence";marker.setAttribute("aria-label",marker.title);
   const dot=document.createElement("i"),label=document.createElement("span");label.textContent=t.essence;marker.append(dot,label);return marker;
 }));
-function start(){run=collection.startRitual();selected=null;if(run)buildOffer();render();}
+function start(){$("board").classList.remove("ritual-restoring");run=collection.startRitual();selected=null;if(run)buildOffer();render();}
 $("again").addEventListener("click",start);
 $("complete").addEventListener("click",()=>{
   if(!run||run.finished||completing)return;
@@ -230,7 +230,7 @@ $("complete").addEventListener("click",()=>{
   if(matchMedia("(prefers-reduced-motion: reduce)").matches){completing=false;render();return;}
   const board=$("board");
   board.classList.add("ritual-dissolving");
-  setTimeout(()=>{board.classList.remove("ritual-dissolving");completing=false;sync();},2300);
+  setTimeout(()=>{board.classList.remove("ritual-dissolving");board.classList.add("ritual-restoring");completing=false;sync();setTimeout(()=>board.classList.remove("ritual-restoring"),1000);},2300);
 });
 window.addEventListener("keydown",event=>{if(event.key==="Escape"&&selected&&!$("affinity-dialog").open){selected=null;render();}});
 window.addEventListener("storage",sync);window.addEventListener("pageshow",sync);
