@@ -98,7 +98,7 @@ function init(){
    resetConfirm.onclick=async()=>{
      resetConfirm.disabled=resetCancel.disabled=true;
      try{
-       const [{emblems},{createCollection}]=await Promise.all([import("./catalog.js?v=masks-1"),import("./collection-store.js?v=economy-4")]);
+       const [{emblems},{createCollection}]=await Promise.all([import("./catalog.js?v=acid-1"),import("./collection-store.js?v=economy-4")]);
        createCollection(emblems).reset();location.reload();
      }catch{
        resetDescription.textContent=originalDescription+" Reset failed. Please try again.";
