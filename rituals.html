@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="chamber-header.css?v=3">
 <script src="chamber-nav.js?v=2"></script>
 <script type="module" src="rituals.js?v=milestones-1"></script>
-  <script src="music-bridge.js?v=18"></script>
+  <script src="music-bridge.js?v=19"></script>
   <script defer src="music-settings.js?v=16"></script>
 </head>
 <body class="ritual-page">
@@ -41,8 +41,8 @@
 <div class="ritual-rule"></div>
 <h2>Connections</h2>
 <div class="connection-rules">
-<div class="connection-rule"><span class="line-key same"></span><div><strong>Same family</strong><small>Ring +3 · Focus +2</small></div></div>
-<div class="connection-rule"><span class="line-key related"></span><div><strong>Related families</strong><small>Ring +2 · Focus +1</small></div></div>
+<div class="connection-rule"><span class="line-key same"></span><div><strong>Same family</strong><small>+3 on ring or +2 to focus</small></div></div>
+<div class="connection-rule"><span class="line-key related"></span><div><strong>Related families</strong><small>+2 on ring or +1 to focus</small></div></div>
 </div>
 <div id="active-family" class="active-family" hidden></div>
 <button type="button" class="ritual-reference" id="affinity-open">How to play &amp; families <span aria-hidden="true">↗</span></button>
@@ -57,7 +57,7 @@
 <h2>Resonance</h2><div class="score-value" id="total">0</div><div class="score-tier" id="tier">Unresolved</div>
 <div class="milestone-label">Essence milestones</div><div class="reward-track" aria-label="Reward milestones"><div class="reward-track-fill" id="reward-fill"></div><div id="thresholds" class="reward-milestones"></div></div>
 <p class="next-reward" id="next-reward"></p>
-<dl><div><dt>Emblem power</dt><dd id="power">0</dd></div><div><dt>Ring connections</dt><dd id="ring">0</dd></div><div><dt>Focus connections</dt><dd id="focus">0</dd></div><div><dt>Objective bonus</dt><dd id="bonus">0</dd></div></dl>
+<dl><div><dt>Emblem power</dt><dd id="power">0</dd></div><div><dt>Ring connection points</dt><dd id="ring">0</dd></div><div><dt>Focus connection points</dt><dd id="focus">0</dd></div><div><dt>Objective bonus</dt><dd id="bonus">0</dd></div></dl>
 <div class="ritual-reward"><span id="reward-label">Projected essence</span><strong id="reward">✧ 0</strong></div>
 <div class="ritual-score-actions"><button class="ritual-primary" id="complete" disabled>Complete ritual</button><button class="ritual-primary" id="again" hidden>Next ritual</button></div>
 
@@ -76,7 +76,7 @@
 <h3>Playing a ritual</h3>
 <ol class="ritual-steps">
 <li>Choose an emblem from your hand, then place it in any socket.</li>
-<li>Connect neighboring emblems to earn resonance. Same family: ring +3, focus +2. Related families: ring +2, focus +1. Rarer emblems add more power.</li>
+<li>Connections between adjacent outer sockets earn ring points. Connections between the center and an outer socket earn focus points. Same-family connections earn +3 on the ring or +2 to the focus; related-family connections earn +2 or +1, respectively. Each connection earns only its own type of points. Rarer emblems add more power.</li>
 <li>Placements are permanent. Choose each socket carefully.</li>
 <li>Fill all seven sockets and complete the ritual to claim the essence shown. The objective adds six bonus points.</li>
 </ol>
