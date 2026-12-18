@@ -275,3 +275,11 @@
 .ritual-dissolving .ritual-socket canvas{animation-duration:1.9s}
 .ritual-dissolving #links{animation-duration:2.15s}
 @keyframes ritual-dissolve{0%{opacity:1;filter:brightness(1)}25%{opacity:1;filter:brightness(1.5) drop-shadow(0 0 8px #e6cd98)}65%{opacity:.35;transform:scale(.94);filter:brightness(1.15)}100%{opacity:0;transform:scale(.88);filter:brightness(1)}}
+
+/* Restore empty socket labels and neutral connections gently after dissolution. */
+.ritual-restoring .ritual-socket:empty::after{animation:ritual-restore 1s ease-out both}
+.ritual-restoring .ritual-socket.is-focus:empty::after{animation-name:ritual-restore-focus}
+.ritual-restoring #links{animation:ritual-restore-lines 1s ease-out both}
+@keyframes ritual-restore{from{opacity:0}to{opacity:.5}}
+@keyframes ritual-restore-focus{from{opacity:0}to{opacity:.8}}
+@keyframes ritual-restore-lines{from{opacity:0}to{opacity:1}}
