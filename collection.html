@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="collection-document">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#10151b">
   <title>Collection · Sigils</title>
   <link rel="stylesheet" href="sigils.css?v=album-1">
+  <link rel="stylesheet" href="chamber-header.css?v=1">
   <script type="module" src="collection.js?v=gold-4"></script>
   <script src="music-bridge.js?v=4"></script>
   <script defer src="music-settings.js?v=10"></script>
@@ -17,14 +18,14 @@
     <a class="collection-link" href="rituals.html"><span aria-hidden="true">✧</span> Rituals</a>
   </header>
   <main class="collection-page">
+    <div class="heading collection-heading">
+      <div class="celestial-line" aria-hidden="true"><i></i><span>✦</span><i></i></div>
+      <h1 id="title">Collection</h1>
+      <p id="collection-summary" role="status"></p>
+      <progress id="collection-progress" value="0" max="1" aria-label="Emblems discovered"></progress>
+      <p id="collection-storage-notice" class="storage-warning" hidden>Collection progress is unavailable because browser storage could not be accessed.</p>
+    </div>
     <section class="chamber" aria-labelledby="title">
-      <div class="heading collection-heading">
-        <div class="celestial-line" aria-hidden="true"><i></i><span>✦</span><i></i></div>
-        <h1 id="title">Collection</h1>
-        <p id="collection-summary" role="status"></p>
-        <progress id="collection-progress" value="0" max="1" aria-label="Emblems discovered"></progress>
-        <p id="collection-storage-notice" class="storage-warning" hidden>Collection progress is unavailable because browser storage could not be accessed.</p>
-      </div>
       <div class="collection-toolbar" id="collection-toolbar" hidden>
         <label class="collection-search">
           <span class="sr-only">Search discovered emblems</span>

@@ -1,0 +1,50 @@
+/* Keep chamber navigation and heading anchors aligned without altering the emblem grids. */
+.collection-heading { text-align: center; }
+
+@media (min-width: 861px) {
+  /* A scrolling collection keeps its grid width, but its header uses the same viewport
+     center as the two non-scrolling chambers. */
+  html.collection-document { overflow-x: clip; }
+  body .topbar,
+  body.sigils-game .topbar,
+  body.ritual-page .topbar {
+    width: min(1400px, 100vw);
+    max-width: none;
+    margin: 0 0 0 max(0px, calc((100vw - 1400px) / 2));
+    padding-block: 14px;
+    justify-content: space-between;
+  }
+  .topbar .sig-settings-button,
+  .topbar .collection-link {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .collection-page { padding-top: 8px; }
+  .collection-heading {
+    width: 100vw;
+    margin-left: -24px;
+    padding: 3px 24px 25px;
+  }
+  .collection-heading .celestial-line { margin-bottom: 4px; }
+  .collection-heading h1 {
+    font-size: clamp(2.9rem, 8.5svh, 5rem);
+    margin: 5px 0 10px;
+  }
+  /* The ritual title uses its established compact size to protect the board. */
+  .ritual-heading { padding-top: 11px; }
+  .ritual-heading .celestial-line { margin-bottom: 4px; }
+  .ritual-heading h1 { margin-top: 5px; }
+}
+
+@media (min-width: 861px) and (max-height: 770px) {
+  body .topbar,
+  body.sigils-game .topbar,
+  body.ritual-page .topbar { padding-block: 5px; }
+  .ritual-heading { padding-top: 0; }
+  .ritual-heading h1 { margin-top: 0; }
+}
+@media (min-width: 861px) and (max-height: 680px) {
+  .collection-heading h1 { font-size: clamp(2.45rem, 7.5svh, 3.6rem); }
+}
