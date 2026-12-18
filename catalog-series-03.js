@@ -177,5 +177,100 @@ export const seriesThree = [
       {p:"M81 137 V145 M100 137 V148 M119 137 V145",s:1,w:2.5},
       {p:"M100 82 V88 M100 94 V100 M100 106 V112 M100 118 V124",s:2,w:2}
     ]
+  },
+  {
+    id: "force", name: "Force", rarity: "Epic", weight: 12, family: "Cosmic",
+    colors: ["#698fae", "#b4d1df", "#f3d7a0"],
+    description: "An interaction that changes or seeks to change the motion or shape of what it acts upon.",
+    motif: [
+      {p:"M88 75 H131 V125 H88Z",f:0,s:1,w:3},
+      {p:"M88 75 L105 61 H148 L131 75Z",f:1,s:2,w:2},
+      {p:"M131 75 L148 61 V110 L131 125Z",f:0,s:1,w:2},
+      {p:"M40 92 H72 V80 L96 100 L72 120 V108 H40Z",f:2,s:0,w:2.5},
+      {p:"M42 79 H63 M35 121 H64 M55 135 H78 M103 139 H145",s:1,w:3},
+      {p:"M139 89 H156 M147 81 L156 89 L147 97",s:2,w:2.5}
+    ]
+  },
+  {
+    id: "information", name: "Information", rarity: "Epic", weight: 12, family: "Conceptual",
+    colors: ["#538f89", "#9ad8bf", "#f0eac7"],
+    description: "The distinctions and patterns that can be encoded, transmitted, and used to reduce uncertainty.",
+    motif: [
+      {p:"M57 43 H143 V157 H57Z",f:0,s:1,w:3},
+      {p:"M65 51 H135 V149 H65Z",s:1,w:2},
+      ...[0,1,2,3,4].flatMap((row)=>[0,1,2].map((col)=>{
+        const x=80+20*col,y=64+18*row;
+        return [[1,0,1],[0,1,0],[1,1,0],[0,0,1],[1,0,1]][row][col]?{p:`M${x-3} ${y} H${x+3}`,s:2,w:4}:{p:`M${x} ${y-4} A4 4 0 1 1 ${x-.01} ${y-4}Z`,s:1,w:2};
+      })),
+      {p:"M42 60 V140 M158 60 V140",s:0,w:2.5},
+      {p:"M42 71 V78 M42 96 V103 M42 121 V128 M158 71 V78 M158 96 V103 M158 121 V128",s:2,w:3}
+    ]
+  },
+  {
+    id: "plasma", name: "Plasma", rarity: "Rare", weight: 20, family: "Material",
+    colors: ["#8b57ac", "#cf8ee5", "#f9d6ef"],
+    description: "Matter energized into a state of free electrons and ions, alive with collective electric motion.",
+    motif: [
+      {p:"M100 48 A52 52 0 1 1 99.99 48Z",f:0,s:1,w:3},
+      {p:"M100 55 A45 45 0 1 1 99.99 55Z",s:1,w:1.5},
+      ...Array.from({length:7},(_,i)=>({p:"M100 100 C86 89 115 77 100 61",s:i%2?2:1,w:i%2?2:3,r:i*360/7})),
+      {p:"M100 86 A14 14 0 1 1 99.99 86Z",f:1},
+      {p:"M100 93 A7 7 0 1 1 99.99 93Z",f:2},
+      {p:"M50 43 V55 M44 49 H56 M145 150 H157",s:2,w:2.5},
+      {p:"M44 143 A2.5 2.5 0 1 1 43.99 143Z M156 58 A2.5 2.5 0 1 1 155.99 58Z",f:2}
+    ]
+  },
+  {
+    id: "singularity", name: "Singularity", rarity: "Mythic", weight: 8, family: "Cosmic",
+    colors: ["#58638f", "#a6a4e0", "#f1d8aa"],
+    description: "A limit where familiar mathematical descriptions break down, as if an entire geometry were drawn into a point.",
+    motif: [
+      {p:"M42 59 C49 96 73 123 94 149 L100 158 L106 149 C127 123 151 96 158 59",f:0,s:1,w:3},
+      {p:"M42 59 A58 20 0 1 0 158 59 A58 20 0 1 0 42 59Z",f:0,s:1,w:3},
+      {p:"M50 80 Q100 107 150 80 M62 100 Q100 121 138 100 M76 119 Q100 132 124 119 M89 139 Q100 146 111 139",s:1,w:2.5},
+      {p:"M67 76 Q75 105 100 154 M133 76 Q125 105 100 154 M100 79 V154",s:1,w:2},
+      {p:"M75 58 A25 8 0 1 0 125 58 A25 8 0 1 0 75 58Z",s:2,w:2},
+      {p:"M100 145 L104 154 L113 158 L104 162 L100 171 L96 162 L87 158 L96 154Z",f:2}
+    ]
+  },
+  {
+    id: "metamorphosis", name: "Metamorphosis", rarity: "Epic", weight: 12, family: "Living",
+    colors: ["#7f9e69", "#edb878", "#f8e6b4"],
+    description: "A transformation through which a living being abandons one bodily form and emerges in another.",
+    motif: [
+      {p:"M100 82 C83 58 51 44 47 66 C42 87 64 100 90 103 Q67 103 68 119 Q70 136 91 116 L100 104Z",f:0,s:1,w:3},
+      {p:"M100 82 C117 58 149 44 153 66 C158 87 136 100 110 103 Q133 103 132 119 Q130 136 109 116 L100 104Z",f:0,s:1,w:3},
+      {p:"M94 87 Q62 55 55 69 Q49 87 91 97Z M106 87 Q138 55 145 69 Q151 87 109 97Z",f:1},
+      {p:"M100 80 V113 M100 81 Q96 68 88 64 M100 81 Q104 68 112 64",s:2,w:3},
+      {p:"M100 120 C94 125 88 137 92 149 Q100 164 108 149 C112 137 106 125 100 120Z",f:1,s:0,w:2.5},
+      {p:"M94 137 Q100 130 106 137 M94 145 Q100 138 106 145",s:2,w:2},
+      {p:"M100 38 V49 M95 43 H105",s:2,w:2.5}
+    ]
+  },
+  {
+    id: "symbiosis", name: "Symbiosis", rarity: "Rare", weight: 20, family: "Living",
+    colors: ["#659b78", "#deb264", "#f5e6b2"],
+    description: "A close and enduring association between different living organisms, shaping the lives of both.",
+    motif: [
+      {p:"M74 150 V96 M74 134 Q56 116 45 127 Q52 145 74 134Z M74 122 Q92 107 100 117 Q94 132 74 122Z",s:0,w:5},
+      {p:"M74 96 C51 93 43 78 58 72 Q50 55 66 55 Q75 40 84 56 Q100 54 94 72 Q111 81 96 92 Q86 100 74 96Z",f:1,s:2,w:2.5},
+      {p:"M74 71 A13 13 0 1 1 73.99 71Z",f:0,s:2,w:2},
+      {p:"M127 77 Q106 65 111 53 Q125 44 137 65 M137 65 Q148 47 159 57 Q163 72 143 80",f:2,s:0,w:2.5},
+      {p:"M116 76 Q116 65 130 65 Q148 65 151 82 Q151 98 133 100 Q115 99 116 76Z",f:1,s:2,w:2.5},
+      {p:"M122 70 Q132 82 122 95 M133 66 Q145 83 134 100",s:0,w:5},
+      {p:"M151 77 L158 72 M151 83 L161 82",s:0,w:2},
+      {p:"M111 101 Q106 114 94 102",s:2,w:2.5}
+    ]
+  },
+  {
+    id: "instinct", name: "Instinct", rarity: "Rare", weight: 20, family: "Living",
+    colors: ["#987b65", "#d8b68a", "#f5e5c6"],
+    description: "An innate impulse that guides living creatures before learned knowledge or conscious reasoning.",
+    motif: [
+      {p:"M60 119 C66 103 80 102 84 89 Q100 73 116 89 C120 102 134 103 140 119 Q150 145 126 150 Q113 149 100 141 Q87 149 74 150 Q50 145 60 119Z",f:0,s:1,w:3},
+      {p:"M56 75 A12 16 -24 1 1 55.99 75Z M83 53 A12 17 -10 1 1 82.99 53Z M117 53 A12 17 10 1 1 116.99 53Z M144 75 A12 16 24 1 1 143.99 75Z",f:1,s:2,w:2},
+      {p:"M100 94 L118 121 L100 113 L82 121Z",f:2},
+      {p:"M100 113 L100 133",s:2,w:3}
+    ]
   }
 ];
