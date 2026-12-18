@@ -364,3 +364,10 @@
 
 /* Keep the affinity divider and reserved area visible; hide only the empty-state text. */
 .ritual-guide .active-family:has(.family-empty)>*{visibility:hidden}
+
+/* Use the guide's available width for a balanced, two-column connection legend. */
+.ritual-layout .ritual-guide .connection-rules,
+.ritual-layout[data-tight-guide] .ritual-guide .connection-rules{
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));
+  column-gap:clamp(14px,1.4vw,22px);
+}
