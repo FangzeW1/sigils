@@ -16,7 +16,7 @@ const points=[[200,200],...Array.from({length:6},(_,i)=>[200+132*Math.sin(i*Math
 const sockets=points.map(([x,y],i)=>{
   const b=document.createElement("button");b.type="button";b.className="ritual-socket"+(!i?" is-focus":"");
   b.style.left=x/4+"%";b.style.top=y/4+"%";b.addEventListener("click",()=>{if(performance.now()>=suppressClickUntil)place(i);});
-  b.addEventListener("pointerdown",e=>beginDrag(e,run?.board[i],b));$("sockets").append(b);return b;
+  $("sockets").append(b);return b;
 });
 const previews=points.map(([x,y])=>{
   const badge=document.createElement("span");badge.className="placement-preview";badge.hidden=true;badge.style.left=x/4+"%";badge.style.top=y/4+"%";badge.setAttribute("aria-hidden","true");$("sockets").append(badge);return badge;
@@ -42,7 +42,7 @@ function buildOffer(){
   }
 }
 function beginDrag(e,id,source){
-  if(!id||!run||run.finished||e.button!==0||drag)return;
+  if(!id||!run||run.finished||run.board.includes(id)||e.button!==0||drag)return;
   drag={id,source,pointer:e.pointerId,x:e.clientX,y:e.clientY,previous:selected,runId:run.id,ghost:null,target:-1};
 }
 function dragMove(e){
@@ -57,6 +57,7 @@ function dragMove(e){
   drag.ghost.style.left=e.clientX+"px";drag.ghost.style.top=e.clientY+"px";
   const hit=document.elementFromPoint(e.clientX,e.clientY)?.closest(".ritual-socket");
   drag.target=sockets.indexOf(hit);
+  if(run.board[drag.target])drag.target=-1;
   sockets.forEach((b,i)=>b.classList.toggle("drag-target",i===drag.target));
 }
 function endDrag(e,cancel=false){
@@ -68,7 +69,7 @@ function endDrag(e,cancel=false){
   sockets.forEach(b=>b.classList.remove("drag-target"));
   if(!run||run.finished||run.id!==d.runId)return;
   const target=sockets.indexOf(document.elementFromPoint(e.clientX,e.clientY)?.closest(".ritual-socket"));
-  if(!cancel&&target>=0&&run.board[target]!==d.id){selected=d.id;place(target);}
+  if(!cancel&&target>=0&&!run.board[target]){selected=d.id;place(target);}
   else{selected=d.previous;render();}
 }
 window.addEventListener("pointermove",dragMove,{passive:false});
@@ -77,19 +78,11 @@ window.addEventListener("pointercancel",e=>endDrag(e,true));
 window.addEventListener("blur",()=>{if(drag)endDrag({pointerId:drag.pointer,clientX:0,clientY:0},true);});
 function proposedBoard(i){
   const board=[...run.board];
-  if(selected){
-    const source=board.indexOf(selected);
-    if(source===i) board[i]=null;
-    else {
-      if(source>=0)board[source]=board[i];
-      board[i]=selected;
-    }
-  }
+  if(selected&&!board[i]&&!board.includes(selected))board[i]=selected;
   return board;
 }
 function place(i){
-  if(!run||run.finished)return;
-  if(!selected){if(run.board[i]){selected=run.board[i];render();}return;}
+  if(!run||run.finished||run.board[i]||!selected||run.board.includes(selected))return;
   const board=proposedBoard(i);
   selected=null;
   run=collection.arrangeRitual(run.id,board)||collection.ritual;
@@ -111,15 +104,15 @@ function render(){
     $("intro-text").textContent="Discover 10 emblems to unlock rituals ("+count+"/10).";return;
   }
   const score=scoreRitual(emblems,run);
-  if(run.finished||!run.offer.includes(selected))selected=null;
+  if(run.finished||!run.offer.includes(selected)||run.board.includes(selected))selected=null;
   const filled=run.board.filter(Boolean).length;
   sockets.forEach((b,i)=>{
     const id=run.finished?null:run.board[i],e=catalog.get(id);
     if(b.dataset.emblem!==(id||"")){b.replaceChildren(...(e?[art(e)]:[]));b.dataset.emblem=id||"";}
-    b.classList.toggle("filled",!!e);b.classList.toggle("available",!run.finished&&!!selected);b.classList.toggle("selected",!!id&&id===selected);
-    b.disabled=run.finished;b.setAttribute("aria-label",(i===0?"Focus":"Socket "+i)+(e?", "+name(e)+", "+familyOf(e):", empty"));
+    b.classList.toggle("filled",!!e);b.classList.toggle("available",!run.finished&&!!selected&&!id);b.classList.toggle("selected",!!id&&id===selected);
+    b.disabled=run.finished||!!id;b.setAttribute("aria-label",(i===0?"Focus":"Socket "+i)+(e?", "+name(e)+", "+familyOf(e):", empty"));
     b.title=e?name(e)+" · "+familyOf(e):(i===0?"Focus":"Socket "+i);
-    const preview=previews[i],show=!!selected&&!run.finished&&id!==selected;
+    const preview=previews[i],show=!!selected&&!run.finished&&!id;
     preview.hidden=!show;
     if(show){
       const delta=scoreRitual(emblems,{...run,board:proposedBoard(i)}).total-score.total;
@@ -156,7 +149,7 @@ function render(){
   $("board-resonance").textContent=score.total+" resonance";
   $("rack-status").textContent=selected?name(catalog.get(selected))+" · "+familyOf(catalog.get(selected)):run.finished?"Ritual complete":"Choose an emblem";
   $("board-status").textContent=run.finished?"Ritual complete. +"+score.essence+" essence earned":selected?name(catalog.get(selected))+" selected":filled===7?"Ready to complete":"Place seven emblems";
-  $("board-help").textContent=run.finished?"Your emblems remain in your collection.":selected?(run.board.includes(selected)?"Choose another socket to move or swap; select the same one to return.":"Choose a socket. Numbers show the predicted score change."):filled===7?"Rearrange for more resonance or complete the ritual.":"Drag an emblem into a socket, or select it and click a socket.";
+  $("board-help").textContent=run.finished?"Your emblems remain in your collection.":selected?"Choose an empty socket. Numbers show the predicted score change.":filled===7?"Complete the ritual, or clear the board to start over.":"Drag an emblem into a socket, or select it and click a socket.";
   const active=$("active-family");
   active.hidden=false;
   if(selected){
