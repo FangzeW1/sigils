@@ -30,7 +30,10 @@ function init(){
 .sig-settings-dialog #reset-progress{color:#e9a59a}
 .sig-settings-dialog[open]{display:flex;flex-direction:column}
 .sig-settings-dialog .ss-head,.sig-settings-dialog .ss-tabs{flex-shrink:0}
-.sig-settings-dialog .ss-content{flex:1;min-height:0;overflow-y:auto;scrollbar-color:#806c48 #202630}
+.sig-settings-dialog .ss-content{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;margin-right:-16px;padding-right:8px;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#806c48 #202630}
+.sig-settings-dialog .ss-content::-webkit-scrollbar{width:8px}
+.sig-settings-dialog .ss-content::-webkit-scrollbar-thumb{background:#806c48;border-radius:4px}
+.sig-settings-dialog .ss-content::-webkit-scrollbar-track{background:transparent}
 .sig-settings-dialog .ss-content>section{min-width:0}
 .sig-settings-dialog .ss-content label[for=ss-track],.sig-settings-dialog .ss-content label[for=ss-mode]{display:block;margin-bottom:6px}
 .sig-settings-dialog .ss-content h3{margin-top:8px}
