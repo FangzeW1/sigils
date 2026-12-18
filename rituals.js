@@ -1,4 +1,4 @@
-import { emblems } from "./catalog.js?v=170-8";
+import { emblems } from "./catalog.js?v=170-9";
 import { paint } from "./emblem-art.js?v=opacity-1";
 import { createCollection } from "./collection-store.js?v=economy-4";
 import { installUnlockShortcut } from "./testing-shortcut.js?v=polish-1";
