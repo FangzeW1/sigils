@@ -228,3 +228,9 @@
 /* Center the sole action in the existing two-row action area after completion. */
 .ritual-score-actions:has(#again:not([hidden])) #again{grid-row:1/-1;grid-column:1/-1;align-self:center;height:auto;min-height:41px}
 @media(max-height:800px){.ritual-score-actions:has(#again:not([hidden])) #again{min-height:29px}}
+
+.ritual-card:not(:disabled),.ritual-socket.filled:not(:disabled){cursor:grab;touch-action:none;user-select:none}
+.ritual-dragging,.ritual-dragging *{cursor:grabbing!important;user-select:none}
+.ritual-drag-ghost{position:fixed;width:86px;height:86px;transform:translate(-50%,-50%);pointer-events:none;z-index:9999;filter:drop-shadow(0 5px 12px #0009);opacity:.94}
+.ritual-dragging .drag-source{opacity:.45}
+.ritual-socket.drag-target{outline:2px solid #e5c68b;outline-offset:3px;box-shadow:0 0 22px #d8b76b66}
