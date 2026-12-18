@@ -1,13 +1,17 @@
-import { createMusicEngine } from "./music-engine.js?v=7";
+import { createMusicEngine } from "./music-engine.js?v=8";
+import { createSoundEngine } from "./sound-engine.js?v=1";
 const music=createMusicEngine();
 window.sigilsMusic=music;
+const sound=createSoundEngine();
+window.sigilsSound=sound;
+music.subscribe(s=>sound.setVolume(s.soundVolume*s.masterVolume));
 const frame=document.getElementById("sigils-screen");
 const supported=new Set(["index.html","collection.html","rituals.html"]);
 const requested=new URL(location.href).searchParams.get("page");
 let current=supported.has(requested)?requested:"index.html";
 // Version the iframe documents as well as scripts: a hard refresh of the outer
 // shell alone may otherwise reuse cached chamber HTML.
-const build=new URL(import.meta.url).searchParams.get("v")||"8";
+const build=new URL(import.meta.url).searchParams.get("v")||"9";
 function chamberUrl(page){
   const url=new URL(page,location.href);
   url.searchParams.set("build",build);

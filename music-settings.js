@@ -47,6 +47,7 @@ function init(){
 .sig-settings-dialog button,.sig-settings-dialog select{background:#202630;color:#e9dfcc;border:1px solid #806c48;border-radius:5px;padding:8px;font:inherit;cursor:pointer}
 .sig-settings-dialog select{width:100%}
 .sig-settings-dialog input[type=range]{flex:1 1 0;min-width:0;margin:0;accent-color:#c6a56a}
+.sig-settings-dialog .ss-volume-row label{flex:0 0 4.5rem}
 .sig-settings-dialog [data-volume]{flex:0 0 4ch;text-align:right;font-variant-numeric:tabular-nums}
 .sig-settings-dialog .ss-controls button{flex:1}
 .sig-settings-dialog small{color:#b5aa97}
@@ -62,10 +63,12 @@ function init(){
  <div class="ss-content"><section data-panel="gameplay" hidden><div data-game-controls></div></section>
  <section data-panel="audio"><div data-track></div><small data-artist></small>
  <div class="ss-row ss-controls"><button type="button" data-prev aria-label="Previous track">◀</button><button type="button" data-play>Play</button><button type="button" data-next aria-label="Next track">▶</button></div>
- <div class="ss-row"><label for="ss-volume">Volume</label><input id="ss-volume" type="range" min="0" max="100" step="1"><output data-volume></output></div>
+ <div class="ss-row ss-volume-row"><label for="ss-volume">Music</label><input id="ss-volume" type="range" min="0" max="100" step="1"><output for="ss-volume" data-volume="music"></output></div>
+ <div class="ss-row ss-volume-row"><label for="ss-sound">Sound</label><input id="ss-sound" type="range" min="0" max="100" step="1"><output for="ss-sound" data-volume="sound"></output></div>
+ <div class="ss-row ss-volume-row"><label for="ss-master">Master</label><input id="ss-master" type="range" min="0" max="100" step="1"><output for="ss-master" data-volume="master"></output></div>
  <label for="ss-track">Track</label><select id="ss-track"></select>
  <p><label for="ss-mode">Playback mode</label><select id="ss-mode"><option value="shuffle">Shuffle</option><option value="sequential">Sequential</option><option value="repeat">Repeat track</option></select></p>
- <details><summary>Music credits</summary><p>Magic Forest — Kevin MacLeod (CC BY 4.0)<br>First Light Particles — Yoiyami (CC0)<br>Mysterious Calm — bart (CC BY 3.0)<br>Heavenly Loop — isaiah658 (CC0)<br>Mystical Piano — Indieteur (CC0)</p><a href="https://github.com/FangzeW1/sigils/blob/main/audio/CREDITS.md" target="_blank" rel="noopener">Full credits and licenses</a></details></section></div>
+ <details><summary>Music credits</summary><p>Magic Forest — Kevin MacLeod (CC BY 4.0)<br>First Light Particles — Yoiyami (CC0)<br>Mysterious Calm — bart (CC BY 3.0)<br>Heavenly Loop — isaiah658 (CC0)<br>Mystical Piano — Indieteur (CC0)</p><a href="https://github.com/FangzeW1/sigils/blob/main/audio/CREDITS.md" target="_blank" rel="noopener">Full credits and licenses</a></details><details><summary>Sound credits</summary><p>Magic Whoosh — DustyWind (CC0)<br><a href="https://freesound.org/people/f4ngy/sounds/240776/" target="_blank" rel="noopener">Card Flip — F4ngy</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>)<br>Glass Tap — zembacraftworks (CC0; placement pitched down)<br>Magic Enchantment — GammaGool (CC0)</p><a href="https://github.com/FangzeW1/sigils/blob/main/audio/CREDITS.md" target="_blank" rel="noopener">Full credits and licenses</a></details></section></div>
 `;
  document.body.append(dialog);const q=s=>dialog.querySelector(s);
  const controls=document.querySelector("footer.game-controls");
@@ -110,8 +113,11 @@ function init(){
  q("[data-play]").onclick=()=>{const s=music.getState();if(s.started&&!s.paused)music.pause();else music.play();};
  q("[data-prev]").onclick=()=>music.previous();q("[data-next]").onclick=()=>music.next();
  q("#ss-volume").oninput=e=>{const value=Number(e.target.value)/100;music.setVolume(value);if(music.getState().muted)music.setMuted(false);};
+ q("#ss-sound").oninput=e=>music.setSoundVolume(Number(e.target.value)/100);
+ q("#ss-master").oninput=e=>music.setMasterVolume(Number(e.target.value)/100);
+ const updateVolume=(id,key,value)=>{const percent=Math.round(value*100);q(id).value=percent;q('[data-volume="'+key+'"]').textContent=percent+"%";};
  q("#ss-track").onchange=e=>music.select(e.target.value);q("#ss-mode").onchange=e=>music.setMode(e.target.value);
- const unsubscribe=music.subscribe(s=>{q("[data-track]").textContent=s.track.title;q("[data-artist]").textContent=s.track.artist;q("[data-play]").textContent=s.started&&!s.paused?"Pause":"Play";q("#ss-volume").value=s.muted?0:Math.round(s.volume*100);q("[data-volume]").textContent=(s.muted?0:Math.round(s.volume*100))+"%";q("#ss-track").value=s.selected;q("#ss-mode").value=s.mode;});
+ const unsubscribe=music.subscribe(s=>{q("[data-track]").textContent=s.track.title;q("[data-artist]").textContent=s.track.artist;q("[data-play]").textContent=s.started&&!s.paused?"Pause":"Play";updateVolume("#ss-volume","music",s.muted?0:s.volume);updateVolume("#ss-sound","sound",s.soundVolume);updateVolume("#ss-master","master",s.masterVolume);q("#ss-track").value=s.selected;q("#ss-mode").value=s.mode;});
  window.addEventListener("pagehide",e=>{if(!e.persisted)unsubscribe();});
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();

@@ -8,13 +8,14 @@ export const TRACKS=Object.freeze([
 ]);
 const KEY="sigils-music-preferences-v1";
 const FADE_OUT=5, FADE_IN=4, GAP=3000;
-const DEFAULTS={volume:0.50,muted:false,mode:"shuffle",paused:false,selected:"magic-forest"};
+const DEFAULTS={volume:0.50,soundVolume:0.60,masterVolume:1,muted:false,mode:"shuffle",paused:false,selected:"magic-forest"};
 const clamp=value=>Math.min(1,Math.max(0,Number(value)||0));
 function shuffle(items){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 export function createMusicEngine(){
   let stored={};try{stored=JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch{}
   const state={...DEFAULTS,...stored};
   state.volume=stored.volumeScale===2?clamp(state.volume):0.50;
+  state.soundVolume=clamp(state.soundVolume);state.masterVolume=clamp(state.masterVolume);
   state.mode=["shuffle","sequential","repeat"].includes(state.mode)?state.mode:"shuffle";
   state.selected=TRACKS.some(t=>t.id===state.selected)?state.selected:DEFAULTS.selected;
   state.muted=!!state.muted;state.paused=!!state.paused;
@@ -23,8 +24,8 @@ export function createMusicEngine(){
   let queue=[],history=[],index=-1,active=null,incoming=null,fade=null,started=false,unlocking=false,iteration=0,heavenlyPlays=0;
   const listeners=new Set();
   const emit=()=>{const snapshot=getState();listeners.forEach(fn=>fn(snapshot));};
-  const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify({volumeScale:2,volume:state.volume,muted:state.muted,mode:state.mode,paused:state.paused,selected:state.selected}));}catch{}};
-  const gain=()=>state.muted||document.hidden?0:state.volume*0.20;
+  const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify({volumeScale:2,volume:state.volume,soundVolume:state.soundVolume,masterVolume:state.masterVolume,muted:state.muted,mode:state.mode,paused:state.paused,selected:state.selected}));}catch{}};
+  const gain=()=>state.muted||document.hidden?0:state.volume*state.masterVolume*0.20;
   const src=id=>new URL("audio/"+id+".mp3",import.meta.url).href;
   function makePlayer(id){
     const audio=new Audio(src(id));audio.preload="auto";audio.volume=0;audio.muted=document.hidden;audio.addEventListener("playing",()=>{if(document.hidden||state.paused){audio.muted=true;audio.pause();}});
@@ -117,6 +118,8 @@ export function createMusicEngine(){
   function pause(){cancelGap();++iteration;switching=false;state.paused=true;stopFade();active?.pause();persist();emit();}
   function play(){state.paused=false;if(active&&!document.hidden)active.muted=false;persist();if(!document.hidden){if(started){if(active?.ended)scheduleNext();else active?.play().catch(()=>{});}else start();}emit();}
   function setVolume(value){state.volume=clamp(value);if(active)applyGain(active);if(incoming)applyGain(incoming);persist();emit();}
+  function setSoundVolume(value){state.soundVolume=clamp(value);persist();emit();}
+  function setMasterVolume(value){state.masterVolume=clamp(value);if(active)applyGain(active);if(incoming)applyGain(incoming);persist();emit();}
   function setMuted(value){state.muted=!!value;setVolume(state.volume);}
   function setMode(mode){if(!["shuffle","sequential","repeat"].includes(mode))return;state.mode=mode;queue=[];persist();emit();}
   function select(id){queue=[];heavenlyPlays=0;switchTo(id);}
@@ -145,5 +148,5 @@ export function createMusicEngine(){
   window.addEventListener("message",event=>{
     if(event.origin===location.origin&&event.data?.type==="sigils:gesture")unlock();
   });
-  return {unlock,syncVisibility,getState,subscribe(fn){listeners.add(fn);fn(getState());return()=>listeners.delete(fn);},play,pause,next,previous,select,setVolume,setMuted,setMode};
+  return {unlock,syncVisibility,getState,subscribe(fn){listeners.add(fn);fn(getState());return()=>listeners.delete(fn);},play,pause,next,previous,select,setVolume,setSoundVolume,setMasterVolume,setMuted,setMode};
 }

@@ -29,7 +29,7 @@
     }
   },true);
   function gesture(){
-    if(inShell())window.parent.sigilsMusic.unlock();
+    if(inShell()){window.parent.sigilsMusic.unlock();window.parent.sigilsSound?.unlock();}
   }
   document.addEventListener("pointerdown",gesture,{passive:true});
   document.addEventListener("keydown",gesture,true);
@@ -44,7 +44,7 @@
     if(valid.has(page)){
       const shell=new URL("shell.html",location.href);
       shell.searchParams.set("page",page);
-      shell.searchParams.set("build","8");
+      shell.searchParams.set("build","9");
       location.replace(shell.href);
     }
   }

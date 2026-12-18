@@ -4,6 +4,7 @@ import { installUnlockShortcut } from "./testing-shortcut.js?v=ritual-1";
 import { createCollection, DISCOVERY_COST } from "./collection-store.js?v=economy-2";
 import { drawEmblems, validateCatalog } from "./draw.js";
 
+const playSound=id=>{try{window.parent.sigilsSound?.play(id);}catch{}};
 validateCatalog(emblems);
 const tray = document.querySelector("#draw");
 const summon = document.querySelector("#summon");
@@ -147,6 +148,7 @@ function makeCard(emblem, i, animate = true, restore = false) {
     if(mode==="flip"){
       if(card.classList.contains("is-flipped")) return;
       const result=claimPosition(i);
+      playSound("flip");
       showFace(result);
       const count=tray.querySelectorAll(".is-flipped").length;
       announcement.textContent="Revealed "+count+" of "+hand.length+": "+(emblem.name || "Unnamed emblem")+" ("+emblem.rarity+"). "+rewardText(result)+".";
@@ -192,6 +194,7 @@ function summonFour() {
   isDiscovery=false;discoveryId=null;
   hand=drawEmblems(emblems,4);
   results=hand.map(()=>null);
+  playSound("draw");
   renderHand(true);
 }
 function restoreRequired(){
@@ -209,6 +212,7 @@ function summonDiscovery() {
   if(!pending){refreshCollectionCount();return;}
   isDiscovery=true;discoveryId=pending.id;
   hand=pending.ids.map(id=>byId.get(id));results=pending.results;
+  playSound("draw");
   renderHand(true);
 }
 modeInputs.forEach(input=>input.addEventListener("change",()=>{

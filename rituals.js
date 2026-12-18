@@ -4,6 +4,7 @@ import { createCollection } from "./collection-store.js?v=economy-4";
 import { installUnlockShortcut } from "./testing-shortcut.js?v=polish-1";
 import { FAMILIES, AFFINITIES, familyOf, allies, POWER, REWARDS, EDGES, scoreRitual } from "./ritual-engine.js?v=11";
 
+const playSound=id=>{try{window.parent.sigilsSound?.play(id);}catch{}};
 const $=id=>document.getElementById(id);
 const collection=createCollection(emblems);
 function refreshHeaderCount(){const el=$("collection-count");if(el)el.textContent=collection.ids().size+"/"+emblems.length;}
@@ -37,7 +38,7 @@ function buildOffer(){
     const title=document.createElement("span");title.className="card-name";title.textContent=name(e);
     const category=document.createElement("span");category.className="card-family";category.textContent=family;
     const power=document.createElement("span");power.className="card-power";power.textContent="+"+POWER[e.rarity]+" power";
-    b.append(art(e),title,category,power);b.addEventListener("click",()=>{if(performance.now()<suppressClickUntil)return;selected=selected===id?null:id;render();});
+    b.append(art(e),title,category,power);b.addEventListener("click",()=>{if(performance.now()<suppressClickUntil)return;selected=selected===id?null:id;if(selected)playSound("pickup");render();});
     b.addEventListener("pointerdown",e=>beginDrag(e,id,b));
     cards.set(id,b);$("offer").append(b);
   }
@@ -50,7 +51,7 @@ function dragMove(e){
   if(!drag||e.pointerId!==drag.pointer)return;
   if(!drag.ghost){
     if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<7)return;
-    selected=drag.id;render();
+    selected=drag.id;playSound("pickup");render();
     const ghost=art(catalog.get(drag.id));ghost.className="ritual-drag-ghost";document.body.append(ghost);drag.ghost=ghost;
     drag.source.classList.add("drag-source");document.body.classList.add("ritual-dragging");
   }
@@ -86,7 +87,9 @@ function place(i){
   if(!run||run.finished||run.board[i]||!selected||run.board.includes(selected))return;
   const board=proposedBoard(i);
   selected=null;
-  run=collection.arrangeRitual(run.id,board)||collection.ritual;
+  const arranged=collection.arrangeRitual(run.id,board);
+  run=arranged||collection.ritual;
+  if(arranged)playSound("place");
   render();
 }
 function sync(){
@@ -225,8 +228,9 @@ $("again").addEventListener("click",start);
 $("complete").addEventListener("click",()=>{
   if(!run||run.finished||completing)return;
   completing=true;
-  collection.completeRitual(run.id);sync();
+  const completed=collection.completeRitual(run.id);sync();
   if(!run?.finished){completing=false;render();return;}
+  if(completed)playSound("complete");
   if(matchMedia("(prefers-reduced-motion: reduce)").matches){completing=false;render();return;}
   const board=$("board");
   board.classList.add("ritual-dissolving");
