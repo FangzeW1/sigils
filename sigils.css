@@ -396,3 +396,13 @@ main { position: relative; padding: 28px 24px 60px; }
 .collection-slot{cursor:default;pointer-events:none}
 .collection-slot-ring{display:block;width:86%;aspect-ratio:1;border:1px solid #424a52;border-radius:50%;box-shadow:inset 0 0 0 5px #171e25,inset 0 0 0 6px #303941;background:radial-gradient(circle,#222a31 0%,#171e25 75%);opacity:.72;box-sizing:border-box}
 .collection-slot.reserved .collection-slot-ring{opacity:.32;border-style:dashed;box-shadow:none;background:none}
+
+
+/* Mobile touch targets and compact, consistent page margins. */
+@media(max-width:760px){
+ .topbar{padding-block:16px;gap:8px}
+ .topbar .collection-link,.topbar .sig-settings-button{min-height:40px;display:inline-flex;align-items:center;justify-content:center}
+ .collection-pagination button{min-height:44px}
+ .collection-search,.collection-filter select{min-height:44px;font-size:16px}
+ .sigils-game .heading{padding-bottom:20px}
+}
