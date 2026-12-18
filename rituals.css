@@ -259,3 +259,12 @@
 
 .ritual-socket.filled:disabled{cursor:default;opacity:1}
 .ritual-socket.filled:disabled canvas{opacity:1}
+
+/* Completion: gentle light, outward pulse, then dissolve the placed artwork. */
+.ritual-dissolving::after{content:"";position:absolute;inset:0;border:2px solid #e6cd98;border-radius:50%;pointer-events:none;animation:ritual-pulse 1.3s ease-out both}
+.ritual-dissolving .ritual-socket canvas{animation:ritual-dissolve 1.2s ease-in-out both}
+.ritual-dissolving .ritual-socket.is-focus canvas{animation-delay:.25s}
+.ritual-dissolving #links{animation:ritual-links-fade 1.4s ease both}
+@keyframes ritual-pulse{0%{transform:scale(.15);opacity:0}25%{opacity:.65}100%{transform:scale(1);opacity:0}}
+@keyframes ritual-dissolve{0%{opacity:1;filter:brightness(1)}30%{opacity:1;filter:brightness(1.5) drop-shadow(0 0 8px #e6cd98)}100%{opacity:0;transform:scale(.8);filter:brightness(1.2)}}
+@keyframes ritual-links-fade{0%,30%{opacity:1}100%{opacity:0}}
