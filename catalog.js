@@ -117,9 +117,9 @@ export const emblems = [
     ]
   },
   ...seriesTwo,
-  ...seriesThree,
   { id: "unclassified", name: "", rarity: "Unclassified", weight: 2,
     colors: ["#a9a3c6", "#b8d9cf", "#ead5b9"],
     description: "Every attempt to describe it describes something else.",
-    motif: [], animated: true }
+    motif: [], animated: true },
+  ...seriesThree
 ];
