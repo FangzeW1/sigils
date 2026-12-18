@@ -283,3 +283,29 @@
 @keyframes ritual-restore{from{opacity:0}to{opacity:.5}}
 @keyframes ritual-restore-focus{from{opacity:0}to{opacity:.8}}
 @keyframes ritual-restore-lines{from{opacity:0}to{opacity:1}}
+
+
+/* Stable, touch-friendly mobile ritual layout. */
+@media(max-width:860px){
+ .ritual-page .chamber-arrow-prev{position:absolute;top:76px;left:8px;margin:0;width:52px;min-height:66px;gap:5px}
+ .ritual-page .chamber-arrow-prev .chamber-arrow-mark{width:39px;height:39px}
+ .ritual-page .chamber-arrow-prev .chamber-arrow-mark b{width:14px;height:14px}
+ .ritual-heading{padding-top:15px}
+ .board-help{min-height:2.7em;display:grid;place-items:center}
+ .rack-head>span{text-align:right;min-width:0;overflow-wrap:anywhere}
+ .ritual-guide .ritual-reference,.ritual-dialog-close{min-height:44px}
+ .ritual-dialog-close{min-width:44px}
+ .ritual-score-actions{grid-template-rows:44px}
+ .ritual-score-actions #complete,.ritual-score-actions:has(#again:not([hidden])) #again{min-height:44px}
+ .ritual-card .card-name{font-size:.76rem}
+ .ritual-card .card-family,.ritual-card .card-power{font-size:.67rem}
+}
+@media(max-width:480px){
+ .ritual-page .chamber-arrow-prev{width:48px}
+ .ritual-page .chamber-arrow-prev .chamber-arrow-mark{width:35px;height:35px}
+ .ritual-page .chamber-arrow-prev .chamber-arrow-mark b{width:12px;height:12px}
+ .ritual-heading{padding-top:24px}
+ .rack-head{min-height:2.7em;align-items:center}
+ .rack-head h2{margin:0}
+}
+@media(max-width:360px){.board-help{min-height:4.05em}}
