@@ -44,7 +44,7 @@
     if(valid.has(page)){
       const shell=new URL("shell.html",location.href);
       shell.searchParams.set("page",page);
-      shell.searchParams.set("build","15");
+      shell.searchParams.set("build","16");
       location.replace(shell.href);
     }
   }

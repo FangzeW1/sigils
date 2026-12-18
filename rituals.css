@@ -359,3 +359,6 @@
   text-align:left;line-height:1.35;
  }
 }
+
+/* Keep the affinity area reserved, but only show it when an emblem is selected. */
+.ritual-guide .active-family:has(.family-empty){visibility:hidden}
