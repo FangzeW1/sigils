@@ -131,7 +131,7 @@ function render(){
   });
   lines.forEach((l,i)=>{const value=run.finished?0:score.links[i];l.setAttribute("class",value===0?"":value===(i<6?3:2)?"same":"related");});
   for(const [id,b] of cards){
-    const used=!run.finished&&run.board.includes(id);
+    const used=run.board.includes(id);
     b.classList.toggle("used",used);b.classList.toggle("selected",selected===id);b.disabled=used||run.finished;b.setAttribute("aria-pressed",String(selected===id));
   }
   const {kind,target}=run.goal;
