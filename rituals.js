@@ -114,8 +114,8 @@ function render(){
     const id=run.finished&&!completing?null:run.board[i],e=catalog.get(id);
     if(b.dataset.emblem!==(id||"")){b.replaceChildren(...(e?[art(e)]:[]));b.dataset.emblem=id||"";}
     b.classList.toggle("filled",!!e);b.classList.toggle("available",!run.finished&&!!selected&&!id);b.classList.toggle("selected",!!id&&id===selected);
-    b.disabled=run.finished||!!id;b.setAttribute("aria-label",(i===0?"Focus":"Socket "+i)+(e?", "+name(e)+", "+familyOf(e):", empty"));
-    b.title=e?name(e)+" · "+familyOf(e):(i===0?"Focus":"Socket "+i);
+    b.disabled=run.finished||!!id||!selected;b.setAttribute("aria-label",(i===0?"Focus":"Socket "+i)+(e?", "+name(e)+", "+familyOf(e):", empty"));
+    if(e)b.title=name(e)+" · "+familyOf(e);else b.removeAttribute("title");
     const preview=previews[i],show=!!selected&&!run.finished&&!id;
     preview.hidden=!show;
     if(show){

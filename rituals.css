@@ -19,7 +19,9 @@
 .ritual-lines line{stroke:#81909c30;stroke-width:1.4;transition:stroke .2s}
 .ritual-lines line.related{stroke:#89c8cc;stroke-width:2;stroke-dasharray:4 3;filter:drop-shadow(0 0 3px #88c4cb)}
 .ritual-lines line.same{stroke:#e2c689;stroke-width:2.5;filter:drop-shadow(0 0 4px #d4b574)}
-.ritual-socket{position:absolute;transform:translate(-50%,-50%);width:24%;aspect-ratio:1;border:1px solid #a18d635e;border-radius:50%;display:grid;place-items:center;background:#171f28;color:#c8ab73;font:inherit;cursor:pointer;padding:0}
+.ritual-socket{position:absolute;transform:translate(-50%,-50%);width:24%;aspect-ratio:1;border:1px solid #a18d635e;border-radius:50%;display:grid;place-items:center;background:#171f28;color:#c8ab73;font:inherit;cursor:default;padding:0}
+.ritual-socket.available:not(:disabled){cursor:pointer}
+.ritual-socket:disabled{opacity:1;cursor:default}
 .ritual-socket.is-focus{width:27%;border:1px solid #d3b680a6;box-shadow:0 0 18px #c8ab731c}
 .ritual-socket:empty::after{content:"✧";font-size:1.5rem;opacity:.5}
 .ritual-socket.is-focus:empty::after{content:"Focus";font: .78rem Georgia,serif;opacity:.8}
