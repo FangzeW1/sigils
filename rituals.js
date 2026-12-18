@@ -1,8 +1,8 @@
 import { emblems } from "./catalog.js?v=polish-1";
 import { paint } from "./emblem-art.js?v=polish-1";
-import { createCollection } from "./collection-store.js?v=economy-3";
+import { createCollection } from "./collection-store.js?v=economy-4";
 import { installUnlockShortcut } from "./testing-shortcut.js?v=polish-1";
-import { FAMILIES, AFFINITIES, familyOf, allies, POWER, REWARDS, EDGES, scoreRitual } from "./ritual-engine.js?v=10";
+import { FAMILIES, AFFINITIES, familyOf, allies, POWER, REWARDS, EDGES, scoreRitual } from "./ritual-engine.js?v=11";
 
 const $=id=>document.getElementById(id);
 const collection=createCollection(emblems);

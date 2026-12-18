@@ -309,3 +309,12 @@
  .rack-head h2{margin:0}
 }
 @media(max-width:360px){.board-help{min-height:4.05em}}
+
+/* Reserve just one action row at the bottom of the desktop score panel. */
+@media(min-width:861px){
+ .ritual-score-actions{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:0;margin-top:auto;flex:none}
+ .ritual-score-actions #complete,.ritual-score-actions:has(#again:not([hidden])) #again{grid-row:1;grid-column:1;align-self:end;height:auto;min-height:41px}
+}
+@media(min-width:861px) and (max-height:800px){
+ .ritual-score-actions #complete,.ritual-score-actions:has(#again:not([hidden])) #again{min-height:29px}
+}

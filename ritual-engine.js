@@ -15,7 +15,7 @@ export const familyOf=e=>Object.hasOwn(FAMILIES,e.family)?e.family:byId.get(e.id
 export const AFFINITIES=["Elemental","Material","Living","Emotional","Conceptual","Ethereal","Cosmic"];
 export const allies=family=>{const i=AFFINITIES.indexOf(family);return [AFFINITIES[(i+6)%7],AFFINITIES[(i+1)%7]];};
 export const POWER=Object.freeze({Common:1,Uncommon:2,Rare:2,Epic:3,Mythic:3,Transcendent:4,Unclassified:4});
-export const REWARDS=[{min:42,essence:24,label:"Exceptional"},{min:34,essence:16,label:"Excellent"},{min:26,essence:8,label:"Good"},{min:18,essence:4,label:"Decent"},{min:0,essence:0,label:"Unresolved"}];
+export const REWARDS=[{min:42,essence:60,label:"Exceptional"},{min:34,essence:36,label:"Excellent"},{min:26,essence:24,label:"Good"},{min:18,essence:12,label:"Decent"},{min:0,essence:0,label:"Unresolved"}];
 export const EDGES=Array.from({length:6},(_,i)=>[i+1,(i+1)%6+1]).concat(Array.from({length:6},(_,i)=>[0,i+1]));
 export function linkValue(a,b,focus=false){
   if(!a||!b)return 0;
