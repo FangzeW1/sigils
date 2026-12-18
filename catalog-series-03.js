@@ -110,8 +110,7 @@ export const seriesThree = [
       {p:"M111 67 Q126 65 133 78 Q135 106 110 127 Q96 138 73 145 Q98 124 103 98Z",f:1},
       {p:"M124 61 Q119 42 139 35",s:2,w:6},
       {p:"M114 63 Q121 52 132 59 L140 65 Q126 73 114 63Z",f:2},
-      {p:"M109 79 Q103 87 100 99",s:2,w:3},
-      {p:"M68 66 L73 53 M80 79 L91 71 M56 87 L48 75",s:1,w:3}
+      {p:"M109 79 Q103 87 100 99",s:2,w:3}
     ]
   },
   {
@@ -138,6 +137,43 @@ export const seriesThree = [
       {p:"M95 48 H105 M95 59 H105 M95 70 H105 M95 130 H105 M95 141 H105 M95 152 H105",s:0,w:2.8,r:-45},
       {p:"M100 87 L104 96 L113 100 L104 104 L100 113 L96 104 L87 100 L96 96Z",f:0},
       {p:"M100 36 V48 M94 42 H106 M100 152 V164 M94 158 H106 M36 100 H48 M42 94 V106 M152 100 H164 M158 94 V106",s:2,w:2.5}
+    ]
+  },
+  {
+    id: "bone", name: "Bone", rarity: "Common", weight: 100, family: "Living",
+    colors: ["#a89d88", "#dfd4b9", "#faf0d8"],
+    description: "The rigid framework beneath living flesh, giving the body its shape, support, and protection.",
+    motif: [
+      {p:"M50 91 C36 86 35 73 44 65 Q51 58 61 63 Q58 52 65 45 C74 36 89 40 92 54 Q93 62 88 72 L132 116 Q143 111 151 115 C164 119 166 134 157 142 Q150 149 140 145 Q144 155 136 162 C126 170 112 165 109 152 Q107 144 112 134 L68 90 Q58 95 50 91Z",f:0,s:1,w:3},
+      {p:"M49 71 Q55 66 63 71 L69 77 Q77 78 82 70 Q88 62 84 53 Q81 47 75 50 Q69 54 72 62 L73 66 Q65 69 60 65 Q51 63 49 71Z",f:2},
+      {p:"M72 82 Q79 79 83 77 L125 119 Q119 123 116 129Z",f:1},
+      {p:"M117 143 Q123 135 129 132 L135 137 Q142 141 149 136 Q154 131 151 126 Q146 120 138 124 Q129 121 124 132 Q118 137 117 143Z",f:2},
+      {p:"M82 88 L111 117",s:2,w:3}
+    ]
+  },
+  {
+    id: "purity", name: "Purity", rarity: "Rare", weight: 20, family: "Conceptual",
+    colors: ["#88a9b1", "#dce9e3", "#fff7df"],
+    description: "The state of remaining free from contamination or alteration, untouched by what would taint its nature.",
+    motif: [
+      {p:"M52 150 Q64 99 104 64 Q129 42 152 37 Q151 63 132 95 L113 98 L123 103 Q106 126 80 134 L84 123 L71 141Z",f:1,s:0,w:3},
+      {p:"M60 142 Q90 89 152 37 Q143 65 111 99 Q90 121 71 141Z",f:2},
+      {p:"M50 156 Q85 103 137 52",s:0,w:3.2},
+      {p:"M83 111 L69 112 M96 95 L81 95 M110 80 L97 80 M115 98 L108 112 M128 82 L124 93",s:0,w:2.2},
+      {p:"M55 45 L59 57 L71 61 L59 65 L55 77 L51 65 L39 61 L51 57Z M143 118 L146 127 L155 130 L146 133 L143 142 L140 133 L131 130 L140 127Z",f:2}
+    ]
+  },
+  {
+    id: "normalcy", name: "Normalcy", rarity: "Common", weight: 100, family: "Conceptual",
+    colors: ["#80908e", "#adbbb0", "#e3dcca"],
+    description: "The familiar baseline of everyday life, where things fall within the range of what is ordinarily expected.",
+    motif: [
+      {p:"M42 137 H158",s:0,w:3},
+      {p:"M42 130 C59 130 66 127 76 109 C86 91 87 62 100 62 C113 62 114 91 124 109 C134 127 141 130 158 130",s:1,w:4},
+      {p:"M81 137 V97 C88 80 90 62 100 62 C110 62 112 80 119 97 V137Z",f:0},
+      {p:"M42 130 C59 130 66 127 76 109 C86 91 87 62 100 62 C113 62 114 91 124 109 C134 127 141 130 158 130",s:2,w:3},
+      {p:"M81 137 V145 M100 137 V148 M119 137 V145",s:1,w:2.5},
+      {p:"M100 82 V88 M100 94 V100 M100 106 V112 M100 118 V124",s:2,w:2}
     ]
   }
 ];
