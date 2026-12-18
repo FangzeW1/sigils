@@ -184,13 +184,13 @@ export const seriesThree = [
     description: "An interaction that changes or seeks to change the motion or shape of what it acts upon.",
     motif: [
       // Concentric pressure fronts trail the centered, faceted arrow.
-      {p:"M48 110 A60 60 0 0 0 152 110",s:0,w:5},
-      {p:"M48 110 A60 60 0 0 0 152 110",s:1,w:2.2},
-      {p:"M62 142 A73 73 0 0 0 138 142",s:0,w:3},
-      {p:"M100 36 L139 91 L115 82 L115 112 L100 130 L85 112 V82 L61 91Z",f:0,s:1,w:2.8},
-      {p:"M100 65 L115 82 V112 L100 130Z",f:1},
-      {p:"M100 36 L139 91 L115 82 L100 65 L85 82 L61 91Z",f:2,s:1,w:2},
-      {p:"M100 65 V126",s:1,w:1.8}
+      {p:"M48 114 A60 60 0 0 0 152 114",s:0,w:5},
+      {p:"M48 114 A60 60 0 0 0 152 114",s:1,w:2.2},
+      {p:"M62 146 A73 73 0 0 0 138 146",s:0,w:3},
+      {p:"M100 40 L139 95 L115 86 L115 116 L100 134 L85 116 V86 L61 95Z",f:0,s:1,w:2.8},
+      {p:"M100 69 L115 86 V116 L100 134Z",f:1},
+      {p:"M100 40 L139 95 L115 86 L100 69 L85 86 L61 95Z",f:2,s:1,w:2},
+      {p:"M100 69 V130",s:1,w:1.8}
     ]
   },
   {

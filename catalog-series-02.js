@@ -3654,11 +3654,11 @@ export const seriesTwo = [
   },
   {
     id: "doubt", name: "Doubt", rarity: "Uncommon", weight: 50,
-    colors: ["#6c617d", "#c7b7d1", "#eadbc2"],
+    colors: ["#5e536e", "#c7b7d1", "#eadbc2"],
     description: "The hesitation that arises when certainty no longer feels secure.",
     motif: [
       // The question floats above a slowly winding spiral of uncertainty.
-      {p:Array.from({length:151},(_,i)=>{const t=i/150,a=-Math.PI*.68+t*Math.PI*3.7,r=65-59*t;return (i?"L":"M")+(100+r*Math.cos(a)).toFixed(2)+" "+(100+r*Math.sin(a)).toFixed(2)}).join(" "),s:0,w:3.4},
+      {p:Array.from({length:321},(_,i)=>{const t=i/320,a=-Math.PI*.68+t*Math.PI*8,r=65-59*t;return (i?"L":"M")+(100+r*Math.cos(a)).toFixed(2)+" "+(100+r*Math.sin(a)).toFixed(2)}).join(" "),s:0,w:3.1},
       {p:"M73 80 C71 60 86 53 102 54 C121 54 133 66 133 80 C133 95 121 104 109 111 Q100 117 100 125",s:0,w:14},
       {p:"M73 80 C71 60 86 53 102 54 C121 54 133 66 133 80 C133 95 121 104 109 111 Q100 117 100 125",s:1,w:7},
       {p:"M100 136 A8 8 0 1 1 99.99 136Z",f:0},
