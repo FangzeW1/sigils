@@ -348,17 +348,14 @@
  .ritual-page .topbar .ritual-balance{position:static;transform:none;grid-column:1/-1;grid-row:2;justify-self:center}
 }
 
-/* Empty affinity state: a label and full-width instruction, not the selected
-   emblem's compact two-column detail layout. Keep the reserved height stable. */
+/* Preserve the same grid tracks and label baseline in both affinity states.
+   Only the empty instruction spans the full width of the remaining tracks. */
 @media(min-width:861px){
- .ritual-layout .ritual-guide .active-family:has(.family-empty){
-  grid-template-columns:minmax(0,1fr);
-  grid-template-rows:min-content 1fr;
-  gap:4px;
-  align-content:start;
+ .ritual-layout .ritual-guide .active-family:has(.family-empty) .selected-family-label{
+  grid-column:1/-1;grid-row:1;align-self:center;
  }
  .ritual-layout .ritual-guide .active-family .family-empty{
-  grid-column:1/-1;grid-row:2;align-self:start;padding-top:0;
+  grid-column:1/-1;grid-row:2/-1;align-self:start;padding-top:0;
   text-align:left;line-height:1.35;
  }
 }
