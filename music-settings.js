@@ -30,7 +30,9 @@ function init(){
 .sig-settings-dialog #reset-progress{color:#e9a59a}
 .sig-settings-dialog[open]{display:flex;flex-direction:column}
 .sig-settings-dialog .ss-head,.sig-settings-dialog .ss-tabs{flex-shrink:0}
-.sig-settings-dialog .ss-content{flex:1;min-height:0;overflow-y:auto;scrollbar-gutter:stable;padding-right:10px;scrollbar-color:#806c48 #202630}
+.sig-settings-dialog .ss-content{flex:1;min-height:0;overflow-y:auto;scrollbar-color:#806c48 #202630}
+.sig-settings-dialog .ss-content>section{min-width:0}
+.sig-settings-dialog .ss-content label[for=ss-track],.sig-settings-dialog .ss-content label[for=ss-mode]{display:block;margin-bottom:6px}
 .sig-settings-dialog .ss-content h3{margin-top:8px}
 .sigils-game .sig-settings-dialog .game-controls,.sig-settings-dialog .game-controls{display:flex!important;position:static!important;flex-direction:column;align-items:stretch;gap:20px}
 .sigils-game .sig-settings-dialog .game-controls .mode-switch,.sig-settings-dialog .mode-switch{position:static!important;inset:auto!important;width:auto!important;margin:0!important;padding:0;border:0}
@@ -39,6 +41,7 @@ function init(){
 .sig-settings-dialog .mode-options span{font-size:.95rem;padding:10px}
 .sigils-game .sig-settings-dialog #reset-progress,.sig-settings-dialog #reset-progress{position:static!important;inset:auto!important;margin:0!important;width:100%;background:#39272a;border-color:#825054;color:#f0b6ad}
 .sig-settings-dialog [data-game-controls]>#reset-progress{margin-top:32px!important}
+.sig-settings-dialog .game-controls>#reset-progress{margin-top:12px!important}
 .sig-settings-dialog::backdrop{background:#080b10b8}
 .sig-settings-dialog h2{margin:0;color:#e5c68b;font-size:1.5rem}
 .sig-settings-dialog h3{color:#e5c68b;margin:20px 0 8px}
@@ -46,7 +49,8 @@ function init(){
 .sig-settings-dialog .ss-head{justify-content:space-between;margin-top:0}
 .sig-settings-dialog button,.sig-settings-dialog select{background:#202630;color:#e9dfcc;border:1px solid #806c48;border-radius:5px;padding:8px;font:inherit;cursor:pointer}
 .sig-settings-dialog select{width:100%}
-.sig-settings-dialog input[type=range]{flex:1;min-width:0;accent-color:#c6a56a}
+.sig-settings-dialog input[type=range]{flex:1 1 0;min-width:0;margin:0;accent-color:#c6a56a}
+.sig-settings-dialog [data-volume]{flex:0 0 4ch;text-align:right;font-variant-numeric:tabular-nums}
 .sig-settings-dialog .ss-controls button{flex:1}
 .sig-settings-dialog small{color:#b5aa97}
 .sig-settings-dialog a{color:#e5c68b}
@@ -62,7 +66,7 @@ function init(){
  <div class="ss-content"><section data-panel="gameplay" hidden><div data-game-controls></div></section>
  <section data-panel="audio"><div data-track></div><small data-artist></small>
  <div class="ss-row ss-controls"><button type="button" data-prev aria-label="Previous track">◀</button><button type="button" data-play>Play</button><button type="button" data-next aria-label="Next track">▶</button></div>
- <div class="ss-row"><label for="ss-volume">Volume</label><input id="ss-volume" type="range" min="0" max="100" step="1"><output data-volume></output><button type="button" data-mute>Mute</button></div>
+ <div class="ss-row"><label for="ss-volume">Volume</label><input id="ss-volume" type="range" min="0" max="100" step="1"><output data-volume></output></div>
  <label for="ss-track">Track</label><select id="ss-track"></select>
  <p><label for="ss-mode">Playback mode</label><select id="ss-mode"><option value="shuffle">Shuffle</option><option value="sequential">Sequential</option><option value="repeat">Repeat track</option></select></p>
  <details><summary>Music credits</summary><p>Magic Forest — Kevin MacLeod (CC BY 4.0)<br>First Light Particles — Yoiyami (CC0)<br>Mysterious Calm — bart (CC BY 3.0)<br>Heavenly Loop — isaiah658 (CC0)<br>Mystical Piano — Indieteur (CC0)</p><a href="https://github.com/FangzeW1/sigils/blob/main/audio/CREDITS.md" target="_blank" rel="noopener">Full credits and licenses</a></details></section></div>
@@ -85,10 +89,9 @@ function init(){
  dialog.addEventListener("click",e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
  q("[data-play]").onclick=()=>{const s=music.getState();if(s.started&&!s.paused)music.pause();else music.play();};
  q("[data-prev]").onclick=()=>music.previous();q("[data-next]").onclick=()=>music.next();
- q("[data-mute]").onclick=()=>music.setMuted(!music.getState().muted);
- q("#ss-volume").oninput=e=>music.setVolume(Number(e.target.value)/100);
+ q("#ss-volume").oninput=e=>{const value=Number(e.target.value)/100;music.setVolume(value);if(music.getState().muted)music.setMuted(false);};
  q("#ss-track").onchange=e=>music.select(e.target.value);q("#ss-mode").onchange=e=>music.setMode(e.target.value);
- const unsubscribe=music.subscribe(s=>{q("[data-track]").textContent=s.track.title;q("[data-artist]").textContent=s.track.artist;q("[data-play]").textContent=s.started&&!s.paused?"Pause":"Play";q("[data-mute]").textContent=s.muted?"Unmute":"Mute";q("[data-mute]").setAttribute("aria-pressed",String(s.muted));q("#ss-volume").value=Math.round(s.volume*100);q("[data-volume]").textContent=Math.round(s.volume*100)+"%";q("#ss-track").value=s.selected;q("#ss-mode").value=s.mode;});
+ const unsubscribe=music.subscribe(s=>{q("[data-track]").textContent=s.track.title;q("[data-artist]").textContent=s.track.artist;q("[data-play]").textContent=s.started&&!s.paused?"Pause":"Play";q("#ss-volume").value=s.muted?0:Math.round(s.volume*100);q("[data-volume]").textContent=(s.muted?0:Math.round(s.volume*100))+"%";q("#ss-track").value=s.selected;q("#ss-mode").value=s.mode;});
  window.addEventListener("pagehide",e=>{if(!e.persisted)unsubscribe();});
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
