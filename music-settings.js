@@ -3,23 +3,17 @@
 function init(){
  let music;try{music=window.parent.sigilsMusic;}catch{}if(!music)return;
  const bar=document.querySelector(".topbar");if(!bar)return;
- const button=document.createElement("button");button.type="button";button.className="sig-settings-button";button.textContent="⚙ Settings";
- const portfolio=bar.querySelector('a[href*="portfolio-research"]');
- if(portfolio)portfolio.remove();
- const nav=bar.querySelector(".topbar-links");
- bar.prepend(button);
+ const button=bar.querySelector(".sig-settings-button");if(!button)return;
  if(location.pathname.endsWith("collection.html")){
-   bar.querySelectorAll("a").forEach(a=>a.remove());
-   const back=document.createElement("a");back.className="collection-link";back.textContent="Return";
+   const back=bar.querySelector("#collection-return");
    let from="index.html";try{const saved=sessionStorage.getItem("sigils-collection-from");if(saved==="rituals.html")from=saved;}catch{}
-   back.href=from;bar.append(back);bar.style.justifyContent="space-between";bar.style.gap="8px";
+   if(back)back.href=from;
  }else{
-   bar.style.justifyContent="space-between";
    const link=bar.querySelector('a[href="collection.html"]');
    link?.addEventListener("click",()=>{try{sessionStorage.setItem("sigils-collection-from",location.pathname.endsWith("rituals.html")?"rituals.html":"index.html");}catch{}});
  }
  const style=document.createElement("style");style.textContent=`
-.sig-settings-button{background:transparent;color:#d9bc80;border:1px solid #8b744b;border-radius:5px;padding:8px 13px;font:inherit;cursor:pointer}
+
 .sig-settings-dialog{box-sizing:border-box;width:min(520px,calc(100% - 28px));height:min(610px,90dvh);max-height:90dvh;overflow:hidden;background:#141a22;color:#e9dfcc;border:1px solid #92794d;border-radius:12px;padding:24px;box-shadow:0 12px 60px #0009;font:inherit}
 .sig-settings-dialog .ss-tabs{display:flex;gap:8px;margin:18px 0}
 .sig-settings-dialog .ss-tabs button{flex:1}
@@ -60,7 +54,6 @@ function init(){
 .sig-settings-dialog details{margin-top:18px;font-size:.85rem}
 .sig-settings-dialog summary{cursor:pointer;border:1px solid #806c48;border-radius:5px;padding:10px;color:#e5c68b}
 .sig-settings-dialog summary:hover{background:#252b34}
-@media(max-width:480px){.sig-settings-button{padding:7px 8px;font-size:.76rem}}
 .sig-settings-dialog button:focus-visible,.sig-settings-button:focus-visible{outline:2px solid #e5c68b;outline-offset:3px}
 `;document.head.append(style);
  const dialog=document.createElement("dialog");dialog.className="sig-settings-dialog";dialog.setAttribute("aria-labelledby","ss-title");
@@ -112,7 +105,7 @@ function init(){
  }
  for(const tab of dialog.querySelectorAll("[data-category]"))tab.onclick=()=>{for(const t of dialog.querySelectorAll("[data-category]"))t.setAttribute("aria-pressed",String(t===tab));for(const p of dialog.querySelectorAll("[data-panel]"))p.hidden=p.dataset.panel!==tab.dataset.category;q(".ss-content").scrollTop=0;};
  for(const t of music.getState().tracks){const o=document.createElement("option");o.value=t.id;o.textContent=t.title;q("#ss-track").append(o);}
- button.onclick=()=>dialog.showModal();q("[data-close]").onclick=()=>dialog.close();
+ button.onclick=()=>dialog.showModal();button.disabled=false;q("[data-close]").onclick=()=>dialog.close();
  dialog.addEventListener("click",e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
  q("[data-play]").onclick=()=>{const s=music.getState();if(s.started&&!s.paused)music.pause();else music.play();};
  q("[data-prev]").onclick=()=>music.previous();q("[data-next]").onclick=()=>music.next();
