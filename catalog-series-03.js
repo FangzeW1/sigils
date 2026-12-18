@@ -183,13 +183,10 @@ export const seriesThree = [
     colors: ["#698fae", "#b4d1df", "#f3d7a0"],
     description: "An interaction that changes or seeks to change the motion or shape of what it acts upon.",
     motif: [
-      {p:"M92 77 H132 V130 H92Z",f:0,s:1,w:3},
-      {p:"M92 77 L110 63 H150 L132 77Z",f:1,s:2,w:2},
-      {p:"M132 77 L150 63 V116 L132 130Z",f:0,s:1,w:2.5},
-      {p:"M102 85 H122 V121 H102",s:1,w:1.6},
-      {p:"M37 96 H65 V85 L84 103 L65 121 V110 H37Z",f:2,s:0,w:2.5},
-      {p:"M40 82 H59 M35 124 H55 M47 138 H74",s:1,w:3},
-      {p:"M110 143 H142",s:0,w:2.5}
+      {p:"M59 132 L119 72 L108 61 L146 54 L139 92 L128 81 L68 141Z",f:2,s:1,w:3},
+      {p:"M68 132 L126 74 L138 62",s:0,w:2.5},
+      {p:"M63 132 A7 7 0 1 1 62.99 132Z",f:0,s:1,w:2.5},
+      {p:"M58 88 V54 H82 M58 69 H77",s:1,w:5}
     ]
   },
   {
@@ -249,7 +246,7 @@ export const seriesThree = [
     ]
   },
   {
-    id: "symbiosis", name: "Symbiosis", rarity: "Rare", weight: 20, family: "Living",
+    id: "symbiosis", name: "Symbiosis", rarity: "Uncommon", weight: 50, family: "Living",
     colors: ["#659b78", "#deb264", "#f5e6b2"],
     description: "A close and enduring association between different living organisms, shaping the lives of both.",
     motif: [
@@ -267,12 +264,12 @@ export const seriesThree = [
     ]
   },
   {
-    id: "instinct", name: "Instinct", rarity: "Rare", weight: 20, family: "Living",
+    id: "instinct", name: "Instinct", rarity: "Uncommon", weight: 50, family: "Living",
     colors: ["#987b65", "#d8b68a", "#f5e5c6"],
     description: "An innate impulse that guides living creatures before learned knowledge or conscious reasoning.",
     motif: [
       {p:"M56 121 Q58 107 73 100 Q85 91 90 83 Q100 75 110 83 Q115 91 127 100 Q142 107 144 121 Q149 140 137 147 Q128 153 115 145 Q107 140 100 145 Q93 140 85 145 Q72 153 63 147 Q51 140 56 121Z",f:0,s:1,w:3},
-      {p:"M55 65 C45 63 41 74 46 84 Q51 97 60 92 Q70 87 65 76 Q62 68 55 65Z M76 45 C66 45 64 55 68 66 Q72 78 81 74 Q90 70 87 58 Q84 47 76 45Z M100 34 C88 34 88 47 91 57 Q94 65 100 65 Q106 65 109 57 C112 47 112 34 100 34Z M124 45 C134 45 136 55 132 66 Q128 78 119 74 Q110 70 113 58 Q116 47 124 45Z M145 65 C155 63 159 74 154 84 Q149 97 140 92 Q130 87 135 76 Q138 68 145 65Z",f:1,s:2,w:2.5},
+      {p:"M55 75 C45 73 41 84 46 94 Q51 107 60 102 Q70 97 65 86 Q62 78 55 75Z  M76 54 C66 54 64 64 68 75 Q72 87 81 83 Q90 79 87 67 Q84 56 76 54Z  M100 41 C88 41 88 54 91 64 Q94 72 100 72 Q106 72 109 64 C112 54 112 41 100 41Z  M124 54 C134 54 136 64 132 75 Q128 87 119 83 Q110 79 113 67 Q116 56 124 54Z  M145 75 C155 73 159 84 154 94 Q149 107 140 102 Q130 97 135 86 Q138 78 145 75Z",f:0,s:1,w:3},
       {p:"M100 96 L118 123 L100 115 L82 123Z",f:2},
       {p:"M100 115 V133",s:2,w:3},
       {p:"M61 125 Q62 136 72 140 M139 125 Q138 136 128 140",s:1,w:2}

@@ -3,7 +3,7 @@
 // changing the game UI or sampling algorithm. Coordinates use a 200 × 200 field.
 // Motif paths use the browser's Path2D syntax; f = fill palette index, s = stroke.
 import { seriesTwo } from "./catalog-series-02.js?v=163-5";
-import { seriesThree } from "./catalog-series-03.js?v=170-3";
+import { seriesThree } from "./catalog-series-03.js?v=170-4";
 
 export const emblems = [
   {
@@ -70,7 +70,7 @@ export const emblems = [
     ]).flat().concat([{p:"M100 85 L113 92 L113 108 L100 115 L87 108 L87 92Z",f:2},{p:"M100 91 L108 100 L100 109 L92 100Z",f:1}])
   },
   {
-    id: "nature", name: "Nature", rarity: "Uncommon", weight: 50,
+    id: "nature", name: "Nature", rarity: "Rare", weight: 20,
     colors: ["#4c9a65", "#9ad47b", "#d5eb9a"],
     description: "A root finding its way through a crack, the quiet insistence of growth.",
     motif: [
