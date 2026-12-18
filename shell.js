@@ -5,7 +5,15 @@ const frame=document.getElementById("sigils-screen");
 const supported=new Set(["index.html","collection.html","rituals.html"]);
 const requested=new URL(location.href).searchParams.get("page");
 let current=supported.has(requested)?requested:"index.html";
-frame.src=current;
+// Version the iframe documents as well as scripts: a hard refresh of the outer
+// shell alone may otherwise reuse cached chamber HTML.
+const build=new URL(import.meta.url).searchParams.get("v")||"8";
+function chamberUrl(page){
+  const url=new URL(page,location.href);
+  url.searchParams.set("build",build);
+  return url.href;
+}
+frame.src=chamberUrl(current);
 const pageFromUrl=()=>location.pathname.split("/").pop()||"index.html";
 function sync(){
   try{
@@ -24,6 +32,6 @@ window.addEventListener("message",event=>{
 });
 window.addEventListener("popstate",()=>{
   const page=new URL(location.href).searchParams.get("page")||"index.html";
-  if(supported.has(page)&&page!==current){current=page;frame.contentWindow.location.assign(page);}
+  if(supported.has(page)&&page!==current){current=page;frame.contentWindow.location.assign(chamberUrl(page));}
 });
 music.unlock();

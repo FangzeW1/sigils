@@ -17,7 +17,16 @@
     const a=event.target.closest?.("a[href]");
     if(!a||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.altKey||event.shiftKey||a.target||a.hasAttribute("download"))return;
     const page=pageFrom(a.href);
-    if(page)inform(page);
+    if(page){
+      // Carry the shell's chamber build through ordinary and animated navigation.
+      const build=new URL(location.href).searchParams.get("build");
+      if(inShell()&&build){
+        const url=new URL(a.href,location.href);
+        url.searchParams.set("build",build);
+        a.href=url.href;
+      }
+      inform(page);
+    }
   },true);
   function gesture(){
     if(inShell())window.parent.sigilsMusic.unlock();
@@ -35,6 +44,7 @@
     if(valid.has(page)){
       const shell=new URL("shell.html",location.href);
       shell.searchParams.set("page",page);
+      shell.searchParams.set("build","8");
       location.replace(shell.href);
     }
   }
