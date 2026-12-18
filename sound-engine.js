@@ -15,7 +15,7 @@ export function createSoundEngine(){
   let context=null,bus=null,volume=.60,epoch=0;
   // Fetch tiny assets up front, then decode once the first user gesture unlocks audio.
   if(AudioContextClass)for(const file of files){
-    raw.set(file,fetch(new URL("audio/sfx/"+file+".mp3",import.meta.url))
+    raw.set(file,fetch(new URL("audio/sfx/"+file+".mp3"+(file==="card-flip"?"?v=2":""),import.meta.url))
       .then(response=>response.ok?response.arrayBuffer():null).catch(()=>null));
   }
 

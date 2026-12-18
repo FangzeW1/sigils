@@ -1,5 +1,5 @@
 import { createMusicEngine } from "./music-engine.js?v=8";
-import { createSoundEngine } from "./sound-engine.js?v=1";
+import { createSoundEngine } from "./sound-engine.js?v=2";
 const music=createMusicEngine();
 window.sigilsMusic=music;
 const sound=createSoundEngine();
@@ -11,7 +11,7 @@ const requested=new URL(location.href).searchParams.get("page");
 let current=supported.has(requested)?requested:"index.html";
 // Version the iframe documents as well as scripts: a hard refresh of the outer
 // shell alone may otherwise reuse cached chamber HTML.
-const build=new URL(import.meta.url).searchParams.get("v")||"9";
+const build=new URL(import.meta.url).searchParams.get("v")||"10";
 function chamberUrl(page){
   const url=new URL(page,location.href);
   url.searchParams.set("build",build);

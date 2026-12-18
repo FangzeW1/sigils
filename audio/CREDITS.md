@@ -15,7 +15,7 @@ The music is licensed separately from the game code.
 The four recordings below are converted to MP3 for use in Sigils. Glass Tap is also played back at 75% speed for the placement effect.
 
 - **Magic Whoosh** — DustyWind. [Source](https://freesound.org/people/DustyWind/sounds/715784/). [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
-- **Card Flip** — F4ngy. [Source](https://freesound.org/people/f4ngy/sounds/240776/). [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Converted to MP3.
+- **Card Flip** — F4ngy. [Source](https://freesound.org/people/f4ngy/sounds/240776/). [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Trimmed to the initial flipping sound, faded at the end, and converted to MP3.
 - **Glass Tap** — zembacraftworks. [Source](https://freesound.org/people/zembacraftworks/sounds/427389/). [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 - **Magic Enchantment** — GammaGool. [Source](https://freesound.org/people/GammaGool/sounds/739444/). [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 
